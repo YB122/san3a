@@ -1,0 +1,1899 @@
+{
+  "categories": [
+    {
+      "id": "ceramics",
+      "name": "Ceramics",
+      "description": "Hand-glazed and decorative ceramic pieces with expressive artisan finishes.",
+      "image": "./public/images/categories/ceramics.webp"
+    },
+    {
+      "id": "pottery",
+      "name": "Pottery",
+      "description": "Traditional clay vessels and rustic earthenware shaped by hand.",
+      "image": "./public/images/categories/pottery.webp"
+    },
+    {
+      "id": "accessories",
+      "name": "Accessories",
+      "description": "Handmade jewelry and wearable accessories with distinctive character.",
+      "image": "./public/images/categories/accessories.webp"
+    },
+    {
+      "id": "crochet",
+      "name": "Crochet",
+      "description": "Colorful crochet textiles and accessories made with careful stitchwork.",
+      "image": "./public/images/categories/crochet.webp"
+    },
+    {
+      "id": "woodworks",
+      "name": "Woodworks",
+      "description": "Wooden objects shaped with traditional craftsmanship and natural grain.",
+      "image": "./public/images/categories/woodworks.webp"
+    }
+  ],
+  "products": [
+    {
+      "id": "cer-01",
+      "name": "Polychrome Ceramic Tagine",
+      "category": "ceramics",
+      "makerId": "maker-01",
+      "description": "A handmade polychrome ceramic tagine selected for the San'a catalog.",
+      "price": 850,
+      "currency": "EGP",
+      "stock": 8,
+      "rating": 4.2,
+      "reviewCount": 12,
+      "materials": [
+        "ceramic"
+      ],
+      "materialDetails": [
+        "ceramic"
+      ],
+      "colors": [
+        "gold",
+        "blue",
+        "cream",
+        "black",
+        "red",
+        "green",
+        "teal"
+      ],
+      "colorDetails": [
+        "gold",
+        "blue",
+        "cream",
+        "black",
+        "red",
+        "green",
+        "teal"
+      ],
+      "featured": true,
+      "mainImage": "./public/images/products/ceramics/cer-01/1.webp",
+      "images": [
+        "./public/images/products/ceramics/cer-01/1.webp",
+        "./public/images/products/ceramics/cer-01/2.webp",
+        "./public/images/products/ceramics/cer-01/3.webp",
+        "./public/images/products/ceramics/cer-01/4.webp"
+      ]
+    },
+    {
+      "id": "cer-02",
+      "name": "Aperitif Ceramic Set",
+      "category": "ceramics",
+      "makerId": "maker-01",
+      "description": "A handmade aperitif ceramic set selected for the San'a catalog.",
+      "price": 925,
+      "currency": "EGP",
+      "stock": 15,
+      "rating": 4.3,
+      "reviewCount": 29,
+      "materials": [
+        "ceramic"
+      ],
+      "materialDetails": [
+        "ceramic"
+      ],
+      "colors": [
+        "cream",
+        "blue",
+        "gold",
+        "red",
+        "orange",
+        "black"
+      ],
+      "colorDetails": [
+        "cream",
+        "blue",
+        "gold",
+        "red",
+        "orange",
+        "black"
+      ],
+      "featured": true,
+      "mainImage": "./public/images/products/ceramics/cer-02/3.webp",
+      "images": [
+        "./public/images/products/ceramics/cer-02/3.webp",
+        "./public/images/products/ceramics/cer-02/1.webp",
+        "./public/images/products/ceramics/cer-02/2.webp",
+        "./public/images/products/ceramics/cer-02/4.webp"
+      ]
+    },
+    {
+      "id": "cer-03",
+      "name": "Cobalt-Glazed Decorative Vase",
+      "category": "ceramics",
+      "makerId": "maker-01",
+      "description": "A handmade cobalt-glazed decorative vase selected for the San'a catalog.",
+      "price": 1000,
+      "currency": "EGP",
+      "stock": 22,
+      "rating": 4.4,
+      "reviewCount": 46,
+      "materials": [
+        "ceramic"
+      ],
+      "materialDetails": [
+        "ceramic"
+      ],
+      "colors": [
+        "blue",
+        "cream",
+        "gold",
+        "black"
+      ],
+      "colorDetails": [
+        "blue",
+        "cream",
+        "gold",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/ceramics/cer-03/1.webp",
+      "images": [
+        "./public/images/products/ceramics/cer-03/1.webp",
+        "./public/images/products/ceramics/cer-03/2.webp",
+        "./public/images/products/ceramics/cer-03/3.webp",
+        "./public/images/products/ceramics/cer-03/4.webp"
+      ]
+    },
+    {
+      "id": "cer-04",
+      "name": "Geometric Glazed Ceramic Vase",
+      "category": "ceramics",
+      "makerId": "maker-01",
+      "description": "A handmade geometric glazed ceramic vase selected for the San'a catalog.",
+      "price": 1075,
+      "currency": "EGP",
+      "stock": 29,
+      "rating": 4.5,
+      "reviewCount": 63,
+      "materials": [
+        "ceramic"
+      ],
+      "materialDetails": [
+        "ceramic"
+      ],
+      "colors": [
+        "brown",
+        "terracotta",
+        "gold",
+        "black"
+      ],
+      "colorDetails": [
+        "brown",
+        "terracotta",
+        "gold",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/ceramics/cer-04/1.webp",
+      "images": [
+        "./public/images/products/ceramics/cer-04/1.webp",
+        "./public/images/products/ceramics/cer-04/2.webp",
+        "./public/images/products/ceramics/cer-04/3.webp",
+        "./public/images/products/ceramics/cer-04/4.webp"
+      ]
+    },
+    {
+      "id": "cer-05",
+      "name": "Hand-Painted Ceramic Mug",
+      "category": "ceramics",
+      "makerId": "maker-01",
+      "description": "A handmade hand-painted ceramic mug selected for the San'a catalog.",
+      "price": 1150,
+      "currency": "EGP",
+      "stock": 12,
+      "rating": 4.6,
+      "reviewCount": 80,
+      "materials": [
+        "ceramic"
+      ],
+      "materialDetails": [
+        "ceramic"
+      ],
+      "colors": [
+        "yellow",
+        "pink",
+        "blue"
+      ],
+      "colorDetails": [
+        "yellow",
+        "pink",
+        "blue"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/ceramics/cer-05/1.webp",
+      "images": [
+        "./public/images/products/ceramics/cer-05/1.webp",
+        "./public/images/products/ceramics/cer-05/2.webp",
+        "./public/images/products/ceramics/cer-05/3.webp",
+        "./public/images/products/ceramics/cer-05/4.webp"
+      ]
+    },
+    {
+      "id": "cer-06",
+      "name": "Decorative Ceramic Turtle",
+      "category": "ceramics",
+      "makerId": "maker-01",
+      "description": "A handmade decorative ceramic turtle selected for the San'a catalog.",
+      "price": 1225,
+      "currency": "EGP",
+      "stock": 19,
+      "rating": 4.7,
+      "reviewCount": 97,
+      "materials": [
+        "ceramic"
+      ],
+      "materialDetails": [
+        "ceramic"
+      ],
+      "colors": [
+        "brown",
+        "green",
+        "orange",
+        "black"
+      ],
+      "colorDetails": [
+        "brown",
+        "green",
+        "orange",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/ceramics/cer-06/1.webp",
+      "images": [
+        "./public/images/products/ceramics/cer-06/1.webp",
+        "./public/images/products/ceramics/cer-06/2.webp",
+        "./public/images/products/ceramics/cer-06/3.webp",
+        "./public/images/products/ceramics/cer-06/4.webp"
+      ]
+    },
+    {
+      "id": "cer-07",
+      "name": "Blue Glazed Tea Set",
+      "category": "ceramics",
+      "makerId": "maker-01",
+      "description": "A handmade blue glazed tea set selected for the San'a catalog.",
+      "price": 1300,
+      "currency": "EGP",
+      "stock": 26,
+      "rating": 4.8,
+      "reviewCount": 114,
+      "materials": [
+        "ceramic"
+      ],
+      "materialDetails": [
+        "ceramic"
+      ],
+      "colors": [
+        "cream",
+        "pink",
+        "green",
+        "gold"
+      ],
+      "colorDetails": [
+        "cream",
+        "pink",
+        "green",
+        "gold"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/ceramics/cer-07/1.webp",
+      "images": [
+        "./public/images/products/ceramics/cer-07/1.webp",
+        "./public/images/products/ceramics/cer-07/2.webp",
+        "./public/images/products/ceramics/cer-07/3.webp",
+        "./public/images/products/ceramics/cer-07/4.webp"
+      ]
+    },
+    {
+      "id": "cer-08",
+      "name": "Blue-Washed Artisan Mug",
+      "category": "ceramics",
+      "makerId": "maker-01",
+      "description": "A handmade blue-washed artisan mug selected for the San'a catalog.",
+      "price": 1375,
+      "currency": "EGP",
+      "stock": 9,
+      "rating": 4.9,
+      "reviewCount": 131,
+      "materials": [
+        "ceramic"
+      ],
+      "materialDetails": [
+        "ceramic"
+      ],
+      "colors": [
+        "blue",
+        "cream",
+        "teal",
+        "white"
+      ],
+      "colorDetails": [
+        "blue",
+        "cream",
+        "teal",
+        "white"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/ceramics/cer-08/2.webp",
+      "images": [
+        "./public/images/products/ceramics/cer-08/2.webp",
+        "./public/images/products/ceramics/cer-08/1.webp",
+        "./public/images/products/ceramics/cer-08/3.webp",
+        "./public/images/products/ceramics/cer-08/4.webp"
+      ]
+    },
+    {
+      "id": "cer-09",
+      "name": "Turquoise Ocean Wave Bowl",
+      "category": "ceramics",
+      "makerId": "maker-01",
+      "description": "A handmade turquoise ocean wave bowl selected for the San'a catalog.",
+      "price": 1450,
+      "currency": "EGP",
+      "stock": 16,
+      "rating": 4.2,
+      "reviewCount": 148,
+      "materials": [
+        "ceramic"
+      ],
+      "materialDetails": [
+        "ceramic"
+      ],
+      "colors": [
+        "teal",
+        "blue",
+        "cream",
+        "gold",
+        "black"
+      ],
+      "colorDetails": [
+        "teal",
+        "blue",
+        "cream",
+        "gold",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/ceramics/cer-09/1.webp",
+      "images": [
+        "./public/images/products/ceramics/cer-09/1.webp",
+        "./public/images/products/ceramics/cer-09/2.webp",
+        "./public/images/products/ceramics/cer-09/3.webp",
+        "./public/images/products/ceramics/cer-09/4.webp"
+      ]
+    },
+    {
+      "id": "cer-10",
+      "name": "Blue Glazed Teapot",
+      "category": "ceramics",
+      "makerId": "maker-01",
+      "description": "A handmade blue glazed teapot selected for the San'a catalog.",
+      "price": 1525,
+      "currency": "EGP",
+      "stock": 23,
+      "rating": 4.3,
+      "reviewCount": 165,
+      "materials": [
+        "ceramic"
+      ],
+      "materialDetails": [
+        "ceramic"
+      ],
+      "colors": [
+        "blue",
+        "cream",
+        "gold",
+        "black"
+      ],
+      "colorDetails": [
+        "blue",
+        "cream",
+        "gold",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/ceramics/cer-10/1.webp",
+      "images": [
+        "./public/images/products/ceramics/cer-10/1.webp",
+        "./public/images/products/ceramics/cer-10/2.webp",
+        "./public/images/products/ceramics/cer-10/3.webp",
+        "./public/images/products/ceramics/cer-10/4.webp"
+      ]
+    },
+    {
+      "id": "pot-01",
+      "name": "Terracotta Decorative Dish",
+      "category": "pottery",
+      "makerId": "maker-02",
+      "description": "A handmade terracotta decorative dish selected for the San'a catalog.",
+      "price": 720,
+      "currency": "EGP",
+      "stock": 8,
+      "rating": 4.2,
+      "reviewCount": 12,
+      "materials": [
+        "clay"
+      ],
+      "materialDetails": [
+        "clay"
+      ],
+      "colors": [
+        "terracotta",
+        "brown",
+        "black"
+      ],
+      "colorDetails": [
+        "terracotta",
+        "brown",
+        "black"
+      ],
+      "featured": true,
+      "mainImage": "./public/images/products/pottery/pot-01/2.webp",
+      "images": [
+        "./public/images/products/pottery/pot-01/2.webp",
+        "./public/images/products/pottery/pot-01/1.webp",
+        "./public/images/products/pottery/pot-01/3.webp",
+        "./public/images/products/pottery/pot-01/4.webp"
+      ]
+    },
+    {
+      "id": "pot-02",
+      "name": "Ancient Terracotta Amphora",
+      "category": "pottery",
+      "makerId": "maker-02",
+      "description": "A handmade ancient terracotta amphora selected for the San'a catalog.",
+      "price": 785,
+      "currency": "EGP",
+      "stock": 15,
+      "rating": 4.3,
+      "reviewCount": 29,
+      "materials": [
+        "clay"
+      ],
+      "materialDetails": [
+        "clay"
+      ],
+      "colors": [
+        "terracotta",
+        "brown"
+      ],
+      "colorDetails": [
+        "terracotta",
+        "brown"
+      ],
+      "featured": true,
+      "mainImage": "./public/images/products/pottery/pot-02/1.webp",
+      "images": [
+        "./public/images/products/pottery/pot-02/1.webp",
+        "./public/images/products/pottery/pot-02/2.webp",
+        "./public/images/products/pottery/pot-02/3.webp",
+        "./public/images/products/pottery/pot-02/4.webp"
+      ]
+    },
+    {
+      "id": "pot-03",
+      "name": "Geometric Terracotta Vase",
+      "category": "pottery",
+      "makerId": "maker-02",
+      "description": "A handmade geometric terracotta vase selected for the San'a catalog.",
+      "price": 850,
+      "currency": "EGP",
+      "stock": 22,
+      "rating": 4.4,
+      "reviewCount": 46,
+      "materials": [
+        "clay"
+      ],
+      "materialDetails": [
+        "clay"
+      ],
+      "colors": [
+        "terracotta",
+        "brown",
+        "black"
+      ],
+      "colorDetails": [
+        "terracotta",
+        "brown",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/pottery/pot-03/1.webp",
+      "images": [
+        "./public/images/products/pottery/pot-03/1.webp",
+        "./public/images/products/pottery/pot-03/2.webp",
+        "./public/images/products/pottery/pot-03/3.webp",
+        "./public/images/products/pottery/pot-03/4.webp"
+      ]
+    },
+    {
+      "id": "pot-04",
+      "name": "Egyptian Animal-Motif Vase",
+      "category": "pottery",
+      "makerId": "maker-02",
+      "description": "A handmade egyptian animal-motif vase selected for the San'a catalog.",
+      "price": 915,
+      "currency": "EGP",
+      "stock": 29,
+      "rating": 4.5,
+      "reviewCount": 63,
+      "materials": [
+        "clay"
+      ],
+      "materialDetails": [
+        "clay"
+      ],
+      "colors": [
+        "gold",
+        "cream",
+        "black",
+        "brown"
+      ],
+      "colorDetails": [
+        "gold",
+        "cream",
+        "black",
+        "brown"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/pottery/pot-04/1.webp",
+      "images": [
+        "./public/images/products/pottery/pot-04/1.webp",
+        "./public/images/products/pottery/pot-04/2.webp",
+        "./public/images/products/pottery/pot-04/3.webp",
+        "./public/images/products/pottery/pot-04/4.webp"
+      ]
+    },
+    {
+      "id": "pot-05",
+      "name": "Hand-Carved Geometric Vase",
+      "category": "pottery",
+      "makerId": "maker-02",
+      "description": "A handmade hand-carved geometric vase selected for the San'a catalog.",
+      "price": 980,
+      "currency": "EGP",
+      "stock": 12,
+      "rating": 4.6,
+      "reviewCount": 80,
+      "materials": [
+        "clay"
+      ],
+      "materialDetails": [
+        "clay"
+      ],
+      "colors": [
+        "cream",
+        "brown",
+        "black",
+        "orange"
+      ],
+      "colorDetails": [
+        "cream",
+        "brown",
+        "black",
+        "orange"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/pottery/pot-05/1.webp",
+      "images": [
+        "./public/images/products/pottery/pot-05/1.webp",
+        "./public/images/products/pottery/pot-05/2.webp",
+        "./public/images/products/pottery/pot-05/3.webp",
+        "./public/images/products/pottery/pot-05/4.webp"
+      ]
+    },
+    {
+      "id": "pot-06",
+      "name": "Rustic Terracotta Jug",
+      "category": "pottery",
+      "makerId": "maker-02",
+      "description": "A handmade rustic terracotta jug selected for the San'a catalog.",
+      "price": 1045,
+      "currency": "EGP",
+      "stock": 19,
+      "rating": 4.7,
+      "reviewCount": 97,
+      "materials": [
+        "clay"
+      ],
+      "materialDetails": [
+        "clay"
+      ],
+      "colors": [
+        "terracotta",
+        "brown"
+      ],
+      "colorDetails": [
+        "terracotta",
+        "brown"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/pottery/pot-06/1.webp",
+      "images": [
+        "./public/images/products/pottery/pot-06/1.webp",
+        "./public/images/products/pottery/pot-06/2.webp",
+        "./public/images/products/pottery/pot-06/3.webp",
+        "./public/images/products/pottery/pot-06/4.webp"
+      ]
+    },
+    {
+      "id": "pot-07",
+      "name": "Black-Band Terracotta Bowl",
+      "category": "pottery",
+      "makerId": "maker-02",
+      "description": "A handmade black-band terracotta bowl selected for the San'a catalog.",
+      "price": 1110,
+      "currency": "EGP",
+      "stock": 26,
+      "rating": 4.8,
+      "reviewCount": 114,
+      "materials": [
+        "clay"
+      ],
+      "materialDetails": [
+        "clay"
+      ],
+      "colors": [
+        "terracotta",
+        "brown",
+        "black"
+      ],
+      "colorDetails": [
+        "terracotta",
+        "brown",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/pottery/pot-07/1.webp",
+      "images": [
+        "./public/images/products/pottery/pot-07/1.webp",
+        "./public/images/products/pottery/pot-07/2.webp",
+        "./public/images/products/pottery/pot-07/3.webp",
+        "./public/images/products/pottery/pot-07/4.webp"
+      ]
+    },
+    {
+      "id": "pot-08",
+      "name": "Egyptian Hieroglyphic Vase",
+      "category": "pottery",
+      "makerId": "maker-02",
+      "description": "A handmade egyptian hieroglyphic vase selected for the San'a catalog.",
+      "price": 1175,
+      "currency": "EGP",
+      "stock": 9,
+      "rating": 4.9,
+      "reviewCount": 131,
+      "materials": [
+        "clay"
+      ],
+      "materialDetails": [
+        "clay"
+      ],
+      "colors": [
+        "blue",
+        "gold",
+        "cream",
+        "black"
+      ],
+      "colorDetails": [
+        "blue",
+        "gold",
+        "cream",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/pottery/pot-08/1.webp",
+      "images": [
+        "./public/images/products/pottery/pot-08/1.webp",
+        "./public/images/products/pottery/pot-08/2.webp",
+        "./public/images/products/pottery/pot-08/3.webp",
+        "./public/images/products/pottery/pot-08/4.webp"
+      ]
+    },
+    {
+      "id": "pot-09",
+      "name": "Pair of Egyptian-Style Vases",
+      "category": "pottery",
+      "makerId": "maker-02",
+      "description": "A handmade pair of egyptian-style vases selected for the San'a catalog.",
+      "price": 1240,
+      "currency": "EGP",
+      "stock": 16,
+      "rating": 4.2,
+      "reviewCount": 148,
+      "materials": [
+        "clay"
+      ],
+      "materialDetails": [
+        "clay"
+      ],
+      "colors": [
+        "cream",
+        "blue",
+        "gold",
+        "black"
+      ],
+      "colorDetails": [
+        "cream",
+        "blue",
+        "gold",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/pottery/pot-09/1.webp",
+      "images": [
+        "./public/images/products/pottery/pot-09/1.webp",
+        "./public/images/products/pottery/pot-09/2.webp",
+        "./public/images/products/pottery/pot-09/3.webp",
+        "./public/images/products/pottery/pot-09/4.webp"
+      ]
+    },
+    {
+      "id": "pot-10",
+      "name": "Hieroglyphic Egyptian Vase",
+      "category": "pottery",
+      "makerId": "maker-02",
+      "description": "A handmade hieroglyphic egyptian vase selected for the San'a catalog.",
+      "price": 1305,
+      "currency": "EGP",
+      "stock": 23,
+      "rating": 4.3,
+      "reviewCount": 165,
+      "materials": [
+        "clay"
+      ],
+      "materialDetails": [
+        "clay"
+      ],
+      "colors": [
+        "terracotta",
+        "brown",
+        "black"
+      ],
+      "colorDetails": [
+        "terracotta",
+        "brown",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/pottery/pot-10/1.webp",
+      "images": [
+        "./public/images/products/pottery/pot-10/1.webp",
+        "./public/images/products/pottery/pot-10/2.webp",
+        "./public/images/products/pottery/pot-10/3.webp",
+        "./public/images/products/pottery/pot-10/4.webp"
+      ]
+    },
+    {
+      "id": "acc-01",
+      "name": "Three-Strand Gold Beaded Necklace",
+      "category": "accessories",
+      "makerId": "maker-03",
+      "description": "A handmade three-strand gold beaded necklace selected for the San'a catalog.",
+      "price": 420,
+      "currency": "EGP",
+      "stock": 8,
+      "rating": 4.2,
+      "reviewCount": 12,
+      "materials": [
+        "beads"
+      ],
+      "materialDetails": [
+        "beads"
+      ],
+      "colors": [
+        "gold",
+        "brown"
+      ],
+      "colorDetails": [
+        "gold",
+        "brown"
+      ],
+      "featured": true,
+      "mainImage": "./public/images/products/accessories/acc-01/1.webp",
+      "images": [
+        "./public/images/products/accessories/acc-01/1.webp",
+        "./public/images/products/accessories/acc-01/2.webp",
+        "./public/images/products/accessories/acc-01/3.webp",
+        "./public/images/products/accessories/acc-01/4.webp"
+      ]
+    },
+    {
+      "id": "acc-02",
+      "name": "Burgundy and Cream Beaded Necklace",
+      "category": "accessories",
+      "makerId": "maker-03",
+      "description": "A handmade burgundy and cream beaded necklace selected for the San'a catalog.",
+      "price": 475,
+      "currency": "EGP",
+      "stock": 15,
+      "rating": 4.3,
+      "reviewCount": 29,
+      "materials": [
+        "beads"
+      ],
+      "materialDetails": [
+        "beads"
+      ],
+      "colors": [
+        "red",
+        "cream",
+        "gold"
+      ],
+      "colorDetails": [
+        "red",
+        "cream",
+        "gold"
+      ],
+      "featured": true,
+      "mainImage": "./public/images/products/accessories/acc-02/1.webp",
+      "images": [
+        "./public/images/products/accessories/acc-02/1.webp",
+        "./public/images/products/accessories/acc-02/2.webp",
+        "./public/images/products/accessories/acc-02/3.webp",
+        "./public/images/products/accessories/acc-02/4.webp"
+      ]
+    },
+    {
+      "id": "acc-03",
+      "name": "Amber Beaded Necklace",
+      "category": "accessories",
+      "makerId": "maker-03",
+      "description": "A handmade amber beaded necklace selected for the San'a catalog.",
+      "price": 530,
+      "currency": "EGP",
+      "stock": 22,
+      "rating": 4.4,
+      "reviewCount": 46,
+      "materials": [
+        "beads"
+      ],
+      "materialDetails": [
+        "beads"
+      ],
+      "colors": [
+        "orange",
+        "brown",
+        "gold"
+      ],
+      "colorDetails": [
+        "orange",
+        "brown",
+        "gold"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/accessories/acc-03/1.webp",
+      "images": [
+        "./public/images/products/accessories/acc-03/1.webp",
+        "./public/images/products/accessories/acc-03/2.webp",
+        "./public/images/products/accessories/acc-03/3.webp",
+        "./public/images/products/accessories/acc-03/4.webp"
+      ]
+    },
+    {
+      "id": "acc-04",
+      "name": "White Beaded Necklace",
+      "category": "accessories",
+      "makerId": "maker-03",
+      "description": "A handmade white beaded necklace selected for the San'a catalog.",
+      "price": 585,
+      "currency": "EGP",
+      "stock": 29,
+      "rating": 4.5,
+      "reviewCount": 63,
+      "materials": [
+        "beads"
+      ],
+      "materialDetails": [
+        "beads"
+      ],
+      "colors": [
+        "white",
+        "cream",
+        "silver"
+      ],
+      "colorDetails": [
+        "white",
+        "cream",
+        "silver"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/accessories/acc-04/1.webp",
+      "images": [
+        "./public/images/products/accessories/acc-04/1.webp",
+        "./public/images/products/accessories/acc-04/2.webp",
+        "./public/images/products/accessories/acc-04/3.webp",
+        "./public/images/products/accessories/acc-04/4.webp"
+      ]
+    },
+    {
+      "id": "acc-05",
+      "name": "Balouch Miyuki Bracelet",
+      "category": "accessories",
+      "makerId": "maker-03",
+      "description": "A handmade balouch miyuki bracelet selected for the San'a catalog.",
+      "price": 640,
+      "currency": "EGP",
+      "stock": 12,
+      "rating": 4.6,
+      "reviewCount": 80,
+      "materials": [
+        "beads"
+      ],
+      "materialDetails": [
+        "beads"
+      ],
+      "colors": [
+        "blue",
+        "red",
+        "white",
+        "black"
+      ],
+      "colorDetails": [
+        "blue",
+        "red",
+        "white",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/accessories/acc-05/1.webp",
+      "images": [
+        "./public/images/products/accessories/acc-05/1.webp",
+        "./public/images/products/accessories/acc-05/2.webp",
+        "./public/images/products/accessories/acc-05/3.webp",
+        "./public/images/products/accessories/acc-05/4.webp"
+      ]
+    },
+    {
+      "id": "acc-06",
+      "name": "Moonstone Pendant Necklace",
+      "category": "accessories",
+      "makerId": "maker-03",
+      "description": "A handmade moonstone pendant necklace selected for the San'a catalog.",
+      "price": 695,
+      "currency": "EGP",
+      "stock": 19,
+      "rating": 4.7,
+      "reviewCount": 97,
+      "materials": [
+        "beads",
+        "stone"
+      ],
+      "materialDetails": [
+        "beads",
+        "stone"
+      ],
+      "colors": [
+        "gold",
+        "cream",
+        "brown"
+      ],
+      "colorDetails": [
+        "gold",
+        "cream",
+        "brown"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/accessories/acc-06/1.webp",
+      "images": [
+        "./public/images/products/accessories/acc-06/1.webp",
+        "./public/images/products/accessories/acc-06/2.webp",
+        "./public/images/products/accessories/acc-06/3.webp",
+        "./public/images/products/accessories/acc-06/4.webp"
+      ]
+    },
+    {
+      "id": "acc-07",
+      "name": "Green Gemstone Bracelet",
+      "category": "accessories",
+      "makerId": "maker-03",
+      "description": "A handmade green gemstone bracelet selected for the San'a catalog.",
+      "price": 750,
+      "currency": "EGP",
+      "stock": 26,
+      "rating": 4.8,
+      "reviewCount": 114,
+      "materials": [
+        "beads",
+        "metal"
+      ],
+      "materialDetails": [
+        "beads",
+        "metal"
+      ],
+      "colors": [
+        "green",
+        "pink",
+        "cream",
+        "gold"
+      ],
+      "colorDetails": [
+        "green",
+        "pink",
+        "cream",
+        "gold"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/accessories/acc-07/1.webp",
+      "images": [
+        "./public/images/products/accessories/acc-07/1.webp",
+        "./public/images/products/accessories/acc-07/2.webp",
+        "./public/images/products/accessories/acc-07/3.webp",
+        "./public/images/products/accessories/acc-07/4.webp"
+      ]
+    },
+    {
+      "id": "acc-08",
+      "name": "Tiger’s Eye Bracelet",
+      "category": "accessories",
+      "makerId": "maker-03",
+      "description": "A handmade tiger’s eye bracelet selected for the San'a catalog.",
+      "price": 805,
+      "currency": "EGP",
+      "stock": 9,
+      "rating": 4.9,
+      "reviewCount": 131,
+      "materials": [
+        "beads",
+        "stone"
+      ],
+      "materialDetails": [
+        "beads",
+        "stone"
+      ],
+      "colors": [
+        "brown",
+        "gold",
+        "black"
+      ],
+      "colorDetails": [
+        "brown",
+        "gold",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/accessories/acc-08/1.webp",
+      "images": [
+        "./public/images/products/accessories/acc-08/1.webp",
+        "./public/images/products/accessories/acc-08/2.webp",
+        "./public/images/products/accessories/acc-08/3.webp",
+        "./public/images/products/accessories/acc-08/4.webp"
+      ]
+    },
+    {
+      "id": "acc-09",
+      "name": "Wolf Head Ring",
+      "category": "accessories",
+      "makerId": "maker-03",
+      "description": "A handmade wolf head ring selected for the San'a catalog.",
+      "price": 860,
+      "currency": "EGP",
+      "stock": 16,
+      "rating": 4.2,
+      "reviewCount": 148,
+      "materials": [
+        "metal",
+        "stone"
+      ],
+      "materialDetails": [
+        "metal",
+        "stone"
+      ],
+      "colors": [
+        "silver",
+        "black",
+        "white"
+      ],
+      "colorDetails": [
+        "silver",
+        "black",
+        "white"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/accessories/acc-09/1.webp",
+      "images": [
+        "./public/images/products/accessories/acc-09/1.webp",
+        "./public/images/products/accessories/acc-09/2.webp",
+        "./public/images/products/accessories/acc-09/3.webp",
+        "./public/images/products/accessories/acc-09/4.webp"
+      ]
+    },
+    {
+      "id": "acc-10",
+      "name": "Golden Spiral Drop Earrings",
+      "category": "accessories",
+      "makerId": "maker-03",
+      "description": "A handmade golden spiral drop earrings selected for the San'a catalog.",
+      "price": 915,
+      "currency": "EGP",
+      "stock": 23,
+      "rating": 4.3,
+      "reviewCount": 165,
+      "materials": [
+        "metal"
+      ],
+      "materialDetails": [
+        "metal"
+      ],
+      "colors": [
+        "gold",
+        "brown"
+      ],
+      "colorDetails": [
+        "gold",
+        "brown"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/accessories/acc-10/1.webp",
+      "images": [
+        "./public/images/products/accessories/acc-10/1.webp",
+        "./public/images/products/accessories/acc-10/2.webp",
+        "./public/images/products/accessories/acc-10/3.webp",
+        "./public/images/products/accessories/acc-10/4.webp"
+      ]
+    },
+    {
+      "id": "cro-01",
+      "name": "Floral Crochet Tote Bag",
+      "category": "crochet",
+      "makerId": "maker-04",
+      "description": "A handmade floral crochet tote bag selected for the San'a catalog.",
+      "price": 360,
+      "currency": "EGP",
+      "stock": 8,
+      "rating": 4.2,
+      "reviewCount": 12,
+      "materials": [
+        "yarn"
+      ],
+      "materialDetails": [
+        "yarn"
+      ],
+      "colors": [
+        "beige",
+        "brown"
+      ],
+      "colorDetails": [
+        "beige",
+        "brown"
+      ],
+      "featured": true,
+      "mainImage": "./public/images/products/crochet/cro-01/1.webp",
+      "images": [
+        "./public/images/products/crochet/cro-01/1.webp",
+        "./public/images/products/crochet/cro-01/2.webp",
+        "./public/images/products/crochet/cro-01/3.webp",
+        "./public/images/products/crochet/cro-01/4.webp"
+      ]
+    },
+    {
+      "id": "cro-02",
+      "name": "Granny Square Blanket",
+      "category": "crochet",
+      "makerId": "maker-04",
+      "description": "A handmade granny square blanket selected for the San'a catalog.",
+      "price": 405,
+      "currency": "EGP",
+      "stock": 15,
+      "rating": 4.3,
+      "reviewCount": 29,
+      "materials": [
+        "yarn"
+      ],
+      "materialDetails": [
+        "yarn"
+      ],
+      "colors": [
+        "beige",
+        "brown",
+        "green",
+        "red"
+      ],
+      "colorDetails": [
+        "beige",
+        "brown",
+        "green",
+        "red"
+      ],
+      "featured": true,
+      "mainImage": "./public/images/products/crochet/cro-02/1.webp",
+      "images": [
+        "./public/images/products/crochet/cro-02/1.webp",
+        "./public/images/products/crochet/cro-02/2.webp",
+        "./public/images/products/crochet/cro-02/3.webp",
+        "./public/images/products/crochet/cro-02/4.webp"
+      ]
+    },
+    {
+      "id": "cro-03",
+      "name": "Crochet Coaster Set",
+      "category": "crochet",
+      "makerId": "maker-04",
+      "description": "A handmade crochet coaster set selected for the San'a catalog.",
+      "price": 450,
+      "currency": "EGP",
+      "stock": 22,
+      "rating": 4.4,
+      "reviewCount": 46,
+      "materials": [
+        "yarn"
+      ],
+      "materialDetails": [
+        "yarn"
+      ],
+      "colors": [
+        "beige",
+        "brown",
+        "red"
+      ],
+      "colorDetails": [
+        "beige",
+        "brown",
+        "red"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/crochet/cro-03/1.webp",
+      "images": [
+        "./public/images/products/crochet/cro-03/1.webp",
+        "./public/images/products/crochet/cro-03/2.webp",
+        "./public/images/products/crochet/cro-03/3.webp",
+        "./public/images/products/crochet/cro-03/4.webp"
+      ]
+    },
+    {
+      "id": "cro-04",
+      "name": "Crochet Flower Bouquet",
+      "category": "crochet",
+      "makerId": "maker-04",
+      "description": "A handmade crochet flower bouquet selected for the San'a catalog.",
+      "price": 495,
+      "currency": "EGP",
+      "stock": 29,
+      "rating": 4.5,
+      "reviewCount": 63,
+      "materials": [
+        "yarn"
+      ],
+      "materialDetails": [
+        "yarn"
+      ],
+      "colors": [
+        "beige",
+        "brown"
+      ],
+      "colorDetails": [
+        "beige",
+        "brown"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/crochet/cro-04/1.webp",
+      "images": [
+        "./public/images/products/crochet/cro-04/1.webp",
+        "./public/images/products/crochet/cro-04/2.webp",
+        "./public/images/products/crochet/cro-04/3.webp",
+        "./public/images/products/crochet/cro-04/4.webp"
+      ]
+    },
+    {
+      "id": "cro-05",
+      "name": "Crochet Cushion Cover",
+      "category": "crochet",
+      "makerId": "maker-04",
+      "description": "A handmade crochet cushion cover selected for the San'a catalog.",
+      "price": 540,
+      "currency": "EGP",
+      "stock": 12,
+      "rating": 4.6,
+      "reviewCount": 80,
+      "materials": [
+        "yarn"
+      ],
+      "materialDetails": [
+        "yarn"
+      ],
+      "colors": [
+        "beige",
+        "brown",
+        "red"
+      ],
+      "colorDetails": [
+        "beige",
+        "brown",
+        "red"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/crochet/cro-05/1.webp",
+      "images": [
+        "./public/images/products/crochet/cro-05/1.webp",
+        "./public/images/products/crochet/cro-05/2.webp",
+        "./public/images/products/crochet/cro-05/3.webp",
+        "./public/images/products/crochet/cro-05/4.webp"
+      ]
+    },
+    {
+      "id": "cro-06",
+      "name": "Crochet Bucket Hat",
+      "category": "crochet",
+      "makerId": "maker-04",
+      "description": "A handmade crochet bucket hat selected for the San'a catalog.",
+      "price": 585,
+      "currency": "EGP",
+      "stock": 19,
+      "rating": 4.7,
+      "reviewCount": 97,
+      "materials": [
+        "yarn"
+      ],
+      "materialDetails": [
+        "yarn"
+      ],
+      "colors": [
+        "beige",
+        "brown"
+      ],
+      "colorDetails": [
+        "beige",
+        "brown"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/crochet/cro-06/1.webp",
+      "images": [
+        "./public/images/products/crochet/cro-06/1.webp",
+        "./public/images/products/crochet/cro-06/2.webp",
+        "./public/images/products/crochet/cro-06/3.webp",
+        "./public/images/products/crochet/cro-06/4.webp"
+      ]
+    },
+    {
+      "id": "cro-07",
+      "name": "Crochet Table Runner",
+      "category": "crochet",
+      "makerId": "maker-04",
+      "description": "A handmade crochet table runner selected for the San'a catalog.",
+      "price": 630,
+      "currency": "EGP",
+      "stock": 26,
+      "rating": 4.8,
+      "reviewCount": 114,
+      "materials": [
+        "yarn"
+      ],
+      "materialDetails": [
+        "yarn"
+      ],
+      "colors": [
+        "beige",
+        "brown"
+      ],
+      "colorDetails": [
+        "beige",
+        "brown"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/crochet/cro-07/1.webp",
+      "images": [
+        "./public/images/products/crochet/cro-07/1.webp",
+        "./public/images/products/crochet/cro-07/2.webp",
+        "./public/images/products/crochet/cro-07/3.webp",
+        "./public/images/products/crochet/cro-07/4.webp"
+      ]
+    },
+    {
+      "id": "cro-08",
+      "name": "Crochet Storage Basket",
+      "category": "crochet",
+      "makerId": "maker-04",
+      "description": "A handmade crochet storage basket selected for the San'a catalog.",
+      "price": 675,
+      "currency": "EGP",
+      "stock": 9,
+      "rating": 4.9,
+      "reviewCount": 131,
+      "materials": [
+        "yarn"
+      ],
+      "materialDetails": [
+        "yarn"
+      ],
+      "colors": [
+        "beige",
+        "brown"
+      ],
+      "colorDetails": [
+        "beige",
+        "brown"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/crochet/cro-08/1.webp",
+      "images": [
+        "./public/images/products/crochet/cro-08/1.webp",
+        "./public/images/products/crochet/cro-08/2.webp",
+        "./public/images/products/crochet/cro-08/3.webp",
+        "./public/images/products/crochet/cro-08/4.webp"
+      ]
+    },
+    {
+      "id": "cro-09",
+      "name": "Amigurumi Teddy Bear",
+      "category": "crochet",
+      "makerId": "maker-04",
+      "description": "A handmade amigurumi teddy bear selected for the San'a catalog.",
+      "price": 720,
+      "currency": "EGP",
+      "stock": 16,
+      "rating": 4.2,
+      "reviewCount": 148,
+      "materials": [
+        "yarn"
+      ],
+      "materialDetails": [
+        "yarn"
+      ],
+      "colors": [
+        "beige",
+        "brown"
+      ],
+      "colorDetails": [
+        "beige",
+        "brown"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/crochet/cro-09/1.webp",
+      "images": [
+        "./public/images/products/crochet/cro-09/1.webp",
+        "./public/images/products/crochet/cro-09/2.webp",
+        "./public/images/products/crochet/cro-09/3.webp",
+        "./public/images/products/crochet/cro-09/4.webp"
+      ]
+    },
+    {
+      "id": "cro-10",
+      "name": "Crochet Shoulder Bag",
+      "category": "crochet",
+      "makerId": "maker-04",
+      "description": "A handmade crochet shoulder bag selected for the San'a catalog.",
+      "price": 765,
+      "currency": "EGP",
+      "stock": 23,
+      "rating": 4.3,
+      "reviewCount": 165,
+      "materials": [
+        "yarn"
+      ],
+      "materialDetails": [
+        "yarn"
+      ],
+      "colors": [
+        "beige",
+        "brown"
+      ],
+      "colorDetails": [
+        "beige",
+        "brown"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/crochet/cro-10/1.webp",
+      "images": [
+        "./public/images/products/crochet/cro-10/1.webp",
+        "./public/images/products/crochet/cro-10/2.webp",
+        "./public/images/products/crochet/cro-10/3.webp",
+        "./public/images/products/crochet/cro-10/4.webp"
+      ]
+    },
+    {
+      "id": "woo-01",
+      "name": "Geometric Serving Tray",
+      "category": "woodworks",
+      "makerId": "maker-05",
+      "description": "A geometric wooden serving tray with a warm handcrafted finish.",
+      "price": 950,
+      "currency": "EGP",
+      "stock": 8,
+      "rating": 4.2,
+      "reviewCount": 12,
+      "materials": [
+        "wood"
+      ],
+      "materialDetails": [
+        "wood"
+      ],
+      "colors": [
+        "brown",
+        "gold"
+      ],
+      "colorDetails": [
+        "brown",
+        "gold"
+      ],
+      "featured": true,
+      "mainImage": "./public/images/products/woodworks/woo-01/1.webp",
+      "images": [
+        "./public/images/products/woodworks/woo-01/1.webp",
+        "./public/images/products/woodworks/woo-01/2.webp",
+        "./public/images/products/woodworks/woo-01/3.webp",
+        "./public/images/products/woodworks/woo-01/4.webp"
+      ]
+    },
+    {
+      "id": "woo-02",
+      "name": "Mother-of-Pearl Jewelry Box",
+      "category": "woodworks",
+      "makerId": "maker-05",
+      "description": "A dark wooden jewelry box decorated with mother-of-pearl detailing.",
+      "price": 1040,
+      "currency": "EGP",
+      "stock": 15,
+      "rating": 4.3,
+      "reviewCount": 29,
+      "materials": [
+        "wood",
+        "mother-of-pearl"
+      ],
+      "materialDetails": [
+        "wood",
+        "mother-of-pearl"
+      ],
+      "colors": [
+        "black",
+        "brown",
+        "cream"
+      ],
+      "colorDetails": [
+        "black",
+        "brown",
+        "cream"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/woodworks/woo-02/1.webp",
+      "images": [
+        "./public/images/products/woodworks/woo-02/1.webp",
+        "./public/images/products/woodworks/woo-02/2.webp",
+        "./public/images/products/woodworks/woo-02/3.webp",
+        "./public/images/products/woodworks/woo-02/4.webp"
+      ]
+    },
+    {
+      "id": "woo-03",
+      "name": "Wooden Candle Holder Set",
+      "category": "woodworks",
+      "makerId": "maker-05",
+      "description": "A set of wooden candle holders with a rustic warm finish.",
+      "price": 1130,
+      "currency": "EGP",
+      "stock": 22,
+      "rating": 4.4,
+      "reviewCount": 46,
+      "materials": [
+        "wood"
+      ],
+      "materialDetails": [
+        "wood"
+      ],
+      "colors": [
+        "brown",
+        "terracotta"
+      ],
+      "colorDetails": [
+        "brown",
+        "terracotta"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/woodworks/woo-03/1.webp",
+      "images": [
+        "./public/images/products/woodworks/woo-03/1.webp",
+        "./public/images/products/woodworks/woo-03/2.webp",
+        "./public/images/products/woodworks/woo-03/3.webp",
+        "./public/images/products/woodworks/woo-03/4.webp"
+      ]
+    },
+    {
+      "id": "woo-04",
+      "name": "Mashrabiya Wall Shelf",
+      "category": "woodworks",
+      "makerId": "maker-05",
+      "description": "A wooden wall shelf with geometric Mashrabiya-inspired cutwork.",
+      "price": 1220,
+      "currency": "EGP",
+      "stock": 29,
+      "rating": 4.5,
+      "reviewCount": 63,
+      "materials": [
+        "wood"
+      ],
+      "materialDetails": [
+        "wood"
+      ],
+      "colors": [
+        "brown",
+        "gold"
+      ],
+      "colorDetails": [
+        "brown",
+        "gold"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/woodworks/woo-04/1.webp",
+      "images": [
+        "./public/images/products/woodworks/woo-04/1.webp",
+        "./public/images/products/woodworks/woo-04/2.webp",
+        "./public/images/products/woodworks/woo-04/3.webp",
+        "./public/images/products/woodworks/woo-04/4.webp"
+      ]
+    },
+    {
+      "id": "woo-05",
+      "name": "Olive Wood Bowl",
+      "category": "woodworks",
+      "makerId": "maker-05",
+      "description": "A handcrafted olive wood bowl with rich natural grain.",
+      "price": 1310,
+      "currency": "EGP",
+      "stock": 12,
+      "rating": 4.6,
+      "reviewCount": 80,
+      "materials": [
+        "olive-wood"
+      ],
+      "materialDetails": [
+        "olive wood"
+      ],
+      "colors": [
+        "brown",
+        "black"
+      ],
+      "colorDetails": [
+        "brown",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/woodworks/woo-05/1.webp",
+      "images": [
+        "./public/images/products/woodworks/woo-05/1.webp",
+        "./public/images/products/woodworks/woo-05/2.webp",
+        "./public/images/products/woodworks/woo-05/3.webp",
+        "./public/images/products/woodworks/woo-05/4.webp"
+      ]
+    },
+    {
+      "id": "woo-06",
+      "name": "Wooden Chessboard",
+      "category": "woodworks",
+      "makerId": "maker-05",
+      "description": "A wooden chessboard with contrasting light and dark squares.",
+      "price": 1400,
+      "currency": "EGP",
+      "stock": 19,
+      "rating": 4.7,
+      "reviewCount": 97,
+      "materials": [
+        "wood"
+      ],
+      "materialDetails": [
+        "wood"
+      ],
+      "colors": [
+        "brown",
+        "cream",
+        "black"
+      ],
+      "colorDetails": [
+        "brown",
+        "cream",
+        "black"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/woodworks/woo-06/1.webp",
+      "images": [
+        "./public/images/products/woodworks/woo-06/1.webp",
+        "./public/images/products/woodworks/woo-06/2.webp",
+        "./public/images/products/woodworks/woo-06/3.webp",
+        "./public/images/products/woodworks/woo-06/4.webp"
+      ]
+    },
+    {
+      "id": "woo-07",
+      "name": "Wooden Kitchen Utensils",
+      "category": "woodworks",
+      "makerId": "maker-05",
+      "description": "A set of wooden kitchen utensils with smooth handcrafted forms.",
+      "price": 1490,
+      "currency": "EGP",
+      "stock": 26,
+      "rating": 4.8,
+      "reviewCount": 114,
+      "materials": [
+        "wood"
+      ],
+      "materialDetails": [
+        "wood"
+      ],
+      "colors": [
+        "brown",
+        "beige"
+      ],
+      "colorDetails": [
+        "brown",
+        "beige"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/woodworks/woo-07/1.webp",
+      "images": [
+        "./public/images/products/woodworks/woo-07/1.webp",
+        "./public/images/products/woodworks/woo-07/2.webp",
+        "./public/images/products/woodworks/woo-07/3.webp",
+        "./public/images/products/woodworks/woo-07/4.webp"
+      ]
+    },
+    {
+      "id": "woo-08",
+      "name": "Wooden Chair",
+      "category": "woodworks",
+      "makerId": "maker-05",
+      "description": "A handcrafted wooden chair with a sturdy artisan silhouette.",
+      "price": 1580,
+      "currency": "EGP",
+      "stock": 9,
+      "rating": 4.9,
+      "reviewCount": 131,
+      "materials": [
+        "wood"
+      ],
+      "materialDetails": [
+        "wood"
+      ],
+      "colors": [
+        "brown",
+        "beige"
+      ],
+      "colorDetails": [
+        "brown",
+        "beige"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/woodworks/woo-08/1.webp",
+      "images": [
+        "./public/images/products/woodworks/woo-08/1.webp",
+        "./public/images/products/woodworks/woo-08/2.webp",
+        "./public/images/products/woodworks/woo-08/3.webp",
+        "./public/images/products/woodworks/woo-08/4.webp"
+      ]
+    },
+    {
+      "id": "woo-09",
+      "name": "Wooden Desk Organizer",
+      "category": "woodworks",
+      "makerId": "maker-05",
+      "description": "A wooden desk organizer with compartments for everyday stationery.",
+      "price": 1670,
+      "currency": "EGP",
+      "stock": 16,
+      "rating": 4.2,
+      "reviewCount": 148,
+      "materials": [
+        "wood"
+      ],
+      "materialDetails": [
+        "wood"
+      ],
+      "colors": [
+        "brown",
+        "gold"
+      ],
+      "colorDetails": [
+        "brown",
+        "gold"
+      ],
+      "featured": false,
+      "mainImage": "./public/images/products/woodworks/woo-09/1.webp",
+      "images": [
+        "./public/images/products/woodworks/woo-09/1.webp",
+        "./public/images/products/woodworks/woo-09/2.webp",
+        "./public/images/products/woodworks/woo-09/3.webp",
+        "./public/images/products/woodworks/woo-09/4.webp"
+      ]
+    },
+    {
+      "id": "woo-10",
+      "name": "Wooden Table",
+      "category": "woodworks",
+      "makerId": "maker-05",
+      "description": "A handcrafted wooden table with a warm natural finish.",
+      "price": 1760,
+      "currency": "EGP",
+      "stock": 23,
+      "rating": 4.3,
+      "reviewCount": 165,
+      "materials": [
+        "wood"
+      ],
+      "materialDetails": [
+        "wood"
+      ],
+      "colors": [
+        "brown",
+        "beige"
+      ],
+      "colorDetails": [
+        "brown",
+        "beige"
+      ],
+      "featured": true,
+      "mainImage": "./public/images/products/woodworks/woo-10/1.webp",
+      "images": [
+        "./public/images/products/woodworks/woo-10/1.webp",
+        "./public/images/products/woodworks/woo-10/2.webp",
+        "./public/images/products/woodworks/woo-10/3.webp",
+        "./public/images/products/woodworks/woo-10/4.webp"
+      ]
+    }
+  ],
+  "makers": [
+    {
+      "id": "maker-01",
+      "name": "Mariam Hassan",
+      "location": "Fayoum, Egypt",
+      "specialty": "Ceramic artist",
+      "category": "ceramics",
+      "bio": "Mariam creates glazed ceramics with expressive colors and organic shapes. Her studio celebrates the small variations that make handmade tableware and decorative pieces unique.",
+      "image": "./public/images/makers/maker-01.webp"
+    },
+    {
+      "id": "maker-02",
+      "name": "Mahmoud Abdelrahman",
+      "location": "Qena, Egypt",
+      "specialty": "Potter",
+      "category": "pottery",
+      "bio": "Mahmoud shapes earthenware vessels inspired by traditional Egyptian pottery. His work brings together earthy clay finishes, hand-painted motifs and timeless forms.",
+      "image": "./public/images/makers/maker-02.webp"
+    },
+    {
+      "id": "maker-03",
+      "name": "Nour El-Sayed",
+      "location": "Cairo, Egypt",
+      "specialty": "Jewelry designer",
+      "category": "accessories",
+      "bio": "Nour designs handmade accessories combining colorful beads, delicate metalwork and expressive patterns. Her pieces are intended to bring a personal touch to everyday wear.",
+      "image": "./public/images/makers/maker-03.webp"
+    },
+    {
+      "id": "maker-04",
+      "name": "Salma Ibrahim",
+      "location": "Alexandria, Egypt",
+      "specialty": "Crochet artisan",
+      "category": "crochet",
+      "bio": "Salma turns yarn into playful accessories and comfortable home textiles. Her collection explores colorful stitches, floral motifs and contemporary crochet designs.",
+      "image": "./public/images/makers/maker-04.webp"
+    },
+    {
+      "id": "maker-05",
+      "name": "Youssef Khalil",
+      "location": "Damietta, Egypt",
+      "specialty": "Woodworker",
+      "category": "woodworks",
+      "bio": "Youssef crafts wooden objects that balance traditional techniques with contemporary forms. He highlights natural grain, careful joinery and distinctive finishes.",
+      "image": "./public/images/makers/maker-05.webp"
+    }
+  ]
+}
