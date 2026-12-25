@@ -1,3 +1,3 @@
-import { Button } from "./components/Button.js";
+document.querySelector("div").innerHTML = `
 
-document.querySelector("div").innerHTML = Button("Hello");
+`;
