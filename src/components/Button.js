@@ -13,3 +13,4 @@ export function SecondaryButton(label, className = "", onClick = "", ariaLabel =
 export function DisabledButton(label, className = "", onClick = "") {
   return `<button type="button" onclick="${onClick}" disabled aria-disabled="true" class="${baseClasses} ${className} border-0 cursor-not-allowed bg-[#98AB97] text-white dark:bg-[#3F4946] dark:text-[#89938F]">${label}</button>`;
 }
+
