@@ -35,12 +35,12 @@ export default function CollectionCard(category) {
                            w-8 h-8 rounded-full
                            bg-[#f7f4e9] text-stone-900
                            flex items-center justify-center
-                           text-2xl
+                           text-xl
                            hover:scale-110
                            transition-transform"
                     aria-label="View ${category.name} collection"
                 >
-                    →
+                    <i class="fa-solid fa-arrow-right"></i>
                 </button>
 
             </div>

@@ -33,7 +33,7 @@ export default function ProductDetails(product) {
                             id="main-product-image"
                             src="${images[0] || ""}"
                             alt="${product.name}"
-                            class="w-full h-full object-cover "
+                            class="w-full h-full object-cover"
                         >
 
                     </div>
@@ -53,16 +53,14 @@ export default function ProductDetails(product) {
                                        dark:hover:border-emerald-400
                                        ${index === 0
                                            ? "border-emerald-800 dark:border-emerald-400"
-                                           : "border-transparent"}
-                                       hover:border-emerald-700
-                                       dark:hover:border-emerald-400
-                                       transition-colors"
+                                           : "border-transparent"}"
                             >
                                 <img
                                     src="${image}"
                                     alt="${product.name} image ${index + 1}"
-                                    class="w-full h-full object-cover transition-opacity 
-                                       duration-300 hover:opacity-70 "
+                                    class="w-full h-full object-cover
+                                           transition-opacity duration-300
+                                           hover:opacity-70"
                                 >
                             </button>
                         `).join("")}
@@ -85,14 +83,20 @@ export default function ProductDetails(product) {
                         </span>
 
                         <span class="rounded-full px-4 py-2 text-xs
-                                     font-medium
+                                     font-medium inline-flex items-center gap-2
                                      ${product.stock > 0
                                          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"
                                          : "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300"}">
 
+                            <span class="w-2 h-2 rounded-full
+                                         ${product.stock > 0
+                                             ? "bg-emerald-500"
+                                             : "bg-red-500"}">
+                            </span>
+
                             ${product.stock > 0
-                                ? "● In Stock · Ready to Ship"
-                                : "● Out of Stock"}
+                                ? "In Stock · Ready to Ship"
+                                : "Out of Stock"}
 
                         </span>
 
@@ -116,7 +120,9 @@ export default function ProductDetails(product) {
 
                         <div class="text-sm text-stone-500
                                     dark:text-stone-400">
-                            <span class="text-amber-500">★</span>
+
+                            <i class="fa-solid fa-star
+                                      text-yellow-500 mr-1"></i>
 
                             <span class="font-semibold text-stone-800
                                          dark:text-stone-200">
@@ -126,6 +132,7 @@ export default function ProductDetails(product) {
                             <span>
                                 (${product.reviewCount} reviews)
                             </span>
+
                         </div>
 
                     </div>
@@ -159,7 +166,7 @@ export default function ProductDetails(product) {
                                 class="text-stone-600 dark:text-stone-300
                                        hover:text-emerald-800
                                        dark:hover:text-emerald-400">
-                                −
+                                <i class="fa-solid fa-minus"></i>
                             </button>
 
                             <span id="product-quantity"
@@ -174,7 +181,7 @@ export default function ProductDetails(product) {
                                 class="text-stone-600 dark:text-stone-300
                                        hover:text-emerald-800
                                        dark:hover:text-emerald-400">
-                                +
+                                <i class="fa-solid fa-plus"></i>
                             </button>
 
                         </div>
@@ -206,7 +213,8 @@ export default function ProductDetails(product) {
                                    hover:bg-emerald-50
                                    dark:hover:bg-emerald-900/30
                                    transition-colors">
-                            ♡ Add to Wishlist
+                            <i class="fa-regular fa-heart mr-2"></i>
+                            Add to Wishlist
                         </button>
 
                     </div>
@@ -234,8 +242,7 @@ export default function ProductDetails(product) {
                                 </h3>
 
                                 <p class="text-sm text-stone-500
-                                          dark:text-stone-400
-                                          leading-6">
+                                          dark:text-stone-400 leading-6">
                                     ${materials.length
                                         ? materials.join(", ")
                                         : "Not specified"}
@@ -250,8 +257,7 @@ export default function ProductDetails(product) {
                                 </h3>
 
                                 <p class="text-sm text-stone-500
-                                          dark:text-stone-400
-                                          leading-6">
+                                          dark:text-stone-400 leading-6">
                                     ${product.materialDetails?.length
                                         ? product.materialDetails.join(", ")
                                         : "Not specified"}
@@ -266,8 +272,7 @@ export default function ProductDetails(product) {
                                 </h3>
 
                                 <p class="text-sm text-stone-500
-                                          dark:text-stone-400
-                                          leading-6">
+                                          dark:text-stone-400 leading-6">
                                     ${colors.length
                                         ? colors.join(", ")
                                         : "Not specified"}
@@ -282,8 +287,7 @@ export default function ProductDetails(product) {
                                 </h3>
 
                                 <p class="text-sm text-stone-500
-                                          dark:text-stone-400
-                                          leading-6">
+                                          dark:text-stone-400 leading-6">
                                     ${product.stock ?? 0} items
                                 </p>
                             </div>
