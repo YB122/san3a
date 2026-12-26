@@ -1,3 +1,5 @@
+import { PrimaryButton, SecondaryButton } from "./Button.js";
+
 var defaultSlides = [
   {
     tagline: "The Art of Making.",
@@ -103,20 +105,10 @@ export function createHeroSlider(slides = defaultSlides) {
                 ${slide.description}
               </p>
 
-              <!-- CTA Buttons -->
+              <!-- hero Buttons -->
               <div class="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-                <a
-                  href="${slide.primaryCta.href}"
-                  class="inline-flex items-center justify-center rounded-full bg-[#145348] px-6 py-2.5 sm:px-7 sm:py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1a685b] dark:bg-[#1c6b5d] dark:hover:bg-[#238170] focus:outline-none focus:ring-2 focus:ring-white/60"
-                >
-                  ${slide.primaryCta.label}
-                </a>
-                <a
-                  href="${slide.secondaryCta.href}"
-                  class="inline-flex items-center justify-center rounded-full bg-[#f5f0e6] px-6 py-2.5 sm:px-7 sm:py-3 text-sm font-semibold text-[#145348] shadow-sm transition hover:bg-white dark:bg-stone-800/90 dark:text-[#f5f0e6] dark:border dark:border-stone-600 dark:hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-white/60"
-                >
-                  ${slide.secondaryCta.label}
-                </a>
+                ${PrimaryButton(slide.primaryCta.label)}
+                ${SecondaryButton(slide.secondaryCta.label)}
               </div>
             </div>
           </div>
@@ -125,7 +117,7 @@ export function createHeroSlider(slides = defaultSlides) {
           .join("")}
       </div>
 
-      <!-- Prev Arrow (Font Awesome) -->
+      <!--  Arrow  -->
       <button
         type="button"
         data-prev
@@ -135,7 +127,7 @@ export function createHeroSlider(slides = defaultSlides) {
         <i class="fa-solid fa-chevron-left text-sm"></i>
       </button>
 
-      <!-- Next Arrow (Font Awesome) -->
+      <!-- Arrow -->
       <button
         type="button"
         data-next
