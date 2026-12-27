@@ -1,20 +1,3 @@
-import {
-  NavBar,
-  addToCart,
-  addToWishlist,
-  decreaseCartItem,
-  removeFromCart,
-  setupNavBar,
-} from "./components/NavBar.js";
-
-const app = document.getElementById("app");
-
-if (app) {
-  app.innerHTML = `${NavBar()}
-  <main id="main-content"></main>`;
-  setupNavBar();
-}
-
 // don't delete this functions
 {
   function wishlistProduct(productId) {
