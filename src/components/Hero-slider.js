@@ -54,112 +54,111 @@ var defaultSlides = [
 ];
 
 export function createHeroSlider(slides = defaultSlides) {
-  var section = document.createElement("section");
-  section.setAttribute("aria-label", "Featured handmade crafts");
-  section.setAttribute("dir", "ltr");
-  section.className = "relative overflow-hidden bg-stone-900";
+  return /*html*/ `
+    <section
+      aria-label="Featured handmade crafts"
+      dir="ltr"
+      class="relative overflow-hidden bg-stone-900"
+    >
+      <div class="relative h-125 sm:h-140 lg:h-155">
+        <!-- Slides Track -->
+        <div data-track class="flex h-full">
+          ${slides
+            .map(
+              (slide) => /*html*/ `
+            <div class="relative min-w-full h-full shrink-0">
+              <!-- Fallback gradient visible until image loads -->
+              <div class="absolute inset-0 bg-linear-to-br from-[#2d2620] via-[#4a3b30] to-[#134e46]"></div>
 
-  section.innerHTML = `
-    <div class="relative h-125 sm:h-140 lg:h-155">
-      <!-- Slides Track -->
-      <div data-track class="flex h-full">
-        ${slides
-          .map(
-            (slide) => `
-          <div class="relative min-w-full h-full shrink-0">
-            <!-- Fallback gradient visible until image loads -->
-            <div class="absolute inset-0 bg-linear-to-br from-[#2d2620] via-[#4a3b30] to-[#134e46]"></div>
+              <!-- Background Image -->
+              <img
+                src="${slide.image}"
+                alt="${slide.alt}"
+                class="absolute inset-0 h-full w-full object-cover"
+                onerror="this.style.display='none'"
+              />
 
-            <!-- Background Image -->
-            <img
-              src="${slide.image}"
-              alt="${slide.alt}"
-              class="absolute inset-0 h-full w-full object-cover"
-              onerror="this.style.display='none'"
-            />
+              <!-- Overlay -->
+              <div class="absolute inset-0 bg-black/45 dark:bg-black/60"></div>
 
-            <!-- Overlay -->
-            <div class="absolute inset-0 bg-black/45 dark:bg-black/60"></div>
+              <!-- Centered Content -->
+              <div class="relative z-10 flex h-full flex-col items-center justify-center px-12 sm:px-16 text-center text-white">
+                <!-- Logo -->
+                <div class="mb-2">
+                  <img
+                    src="./public/images/logo/logo.png"
+                    alt="San'a logo"
+                    class="h-14 w-auto sm:h-16 object-contain brightness-0 invert"
+                    onerror="this.style.display='none'"
+                  />
+                </div>
 
-            <!-- Centered Content -->
-            <div class="relative z-10 flex h-full flex-col items-center justify-center px-12 sm:px-16 text-center text-white">
-              <!-- Logo -->
-              <div class="mb-2">
-                <img
-                  src="./public/images/logo/logo.png"
-                  alt="San'a logo"
-                  class="h-14 w-auto sm:h-16 object-contain brightness-0 invert"
-                  onerror="this.style.display='none'"
-                />
-              </div>
+                <p class="mb-4 text-xs sm:text-sm font-medium tracking-wider text-stone-100/90">
+                  ${slide.tagline}
+                </p>
 
-              <p class="mb-4 text-xs sm:text-sm font-medium tracking-wider text-stone-100/90">
-                ${slide.tagline}
-              </p>
+                <h1 class="max-w-3xl font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                  ${slide.title}
+                </h1>
 
-              <h1 class="max-w-3xl font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
-                ${slide.title}
-              </h1>
+                <p class="mt-4 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-stone-100/90">
+                  ${slide.description}
+                </p>
 
-              <p class="mt-4 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-stone-100/90">
-                ${slide.description}
-              </p>
-
-              <!-- hero Buttons -->
-              <div class="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-                ${PrimaryButton(slide.primaryCta.label)}
-                ${SecondaryButton(slide.secondaryCta.label)}
+                <!-- Hero Buttons -->
+                <div class="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                  ${PrimaryButton(slide.primaryCta.label)}
+                  ${SecondaryButton(slide.secondaryCta.label)}
+                </div>
               </div>
             </div>
-          </div>
-        `
-          )
-          .join("")}
+          `
+            )
+            .join("")}
+        </div>
+
+        <!-- Prev Arrow -->
+        <button
+          type="button"
+          data-prev
+          aria-label="Previous slide"
+          class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm transition hover:bg-black/55 dark:bg-white/15 dark:hover:bg-white/25"
+        >
+          <i class="fa-solid fa-chevron-left text-sm"></i>
+        </button>
+
+        <!-- Next Arrow -->
+        <button
+          type="button"
+          data-next
+          aria-label="Next slide"
+          class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm transition hover:bg-black/55 dark:bg-white/15 dark:hover:bg-white/25"
+        >
+          <i class="fa-solid fa-chevron-right text-sm"></i>
+        </button>
+
+        <!-- Pagination Dots -->
+        <div
+          data-dots
+          class="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"
+        >
+          ${slides
+            .map(
+              (_, idx) => /*html*/ `
+            <button
+              type="button"
+              data-dot="${idx}"
+              aria-label="Go to slide ${idx + 1}"
+              aria-current="${idx === 0 ? "true" : "false"}"
+              class="h-2 rounded-full ${
+                idx === 0 ? "w-7 bg-white" : "w-2 bg-white/50 hover:bg-white/80"
+              }"
+            ></button>
+          `
+            )
+            .join("")}
+        </div>
       </div>
-
-      <!--  Arrow  -->
-      <button
-        type="button"
-        data-prev
-        aria-label="Previous slide"
-        class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm transition hover:bg-black/55 dark:bg-white/15 dark:hover:bg-white/25"
-      >
-        <i class="fa-solid fa-chevron-left text-sm"></i>
-      </button>
-
-      <!-- Arrow -->
-      <button
-        type="button"
-        data-next
-        aria-label="Next slide"
-        class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm transition hover:bg-black/55 dark:bg-white/15 dark:hover:bg-white/25"
-      >
-        <i class="fa-solid fa-chevron-right text-sm"></i>
-      </button>
-
-      <!-- Pagination Dots -->
-      <div
-        data-dots
-        class="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"
-      >
-        ${slides
-          .map(
-            (_, idx) => `
-          <button
-            type="button"
-            data-dot="${idx}"
-            aria-label="Go to slide ${idx + 1}"
-            aria-current="${idx === 0 ? "true" : "false"}"
-            class="h-2 rounded-full ${
-              idx === 0 ? "w-7 bg-white" : "w-2 bg-white/50 hover:bg-white/80"
-            }"
-          ></button>
-        `
-          )
-          .join("")}
-      </div>
-    </div>
+    </section>
   `;
-
-  return section;
 }
