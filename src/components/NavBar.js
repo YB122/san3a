@@ -1,6 +1,6 @@
 const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Shop", href: "#shop" },
+  { label: "Shop", href: "#product" },
   { label: "Our Story", href: "#story" },
   { label: "Contact", href: "#contact" },
 ];
@@ -29,8 +29,16 @@ function hasStoredUserId() {
 }
 
 function getHashLink() {
-  const hash = window.location.hash || "#home";
+  const hash = normalizeRouteHash(window.location.hash);
   return navLinks.find((link) => link.href === hash)?.label ?? "Home";
+}
+
+function normalizeRouteHash(hash) {
+  const route = (hash || "").toLowerCase();
+  if (route === "#shop" || route === "#/product" || route === "#product") {
+    return "#product";
+  }
+  return route || "#home";
 }
 
 function getUserId() {
@@ -230,6 +238,41 @@ export function addToWishlist(item) {
   return updateStoredCollection(getWishlistKey(), productId, true);
 }
 
+export function removeFromWishlist(item) {
+  const productId = typeof item === "object" && item !== null ? item.id : item;
+  if (productId === undefined || productId === null || productId === "") return 0;
+
+  const key = getWishlistKey();
+  let wishlist = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) ?? "[]");
+    if (Array.isArray(parsed)) wishlist = parsed;
+  } catch {
+    wishlist = [];
+  }
+
+  wishlist = wishlist.filter((id) => String(id) !== String(productId));
+  localStorage.setItem(key, JSON.stringify(wishlist));
+  const count = wishlist.length;
+  document.dispatchEvent(
+    new CustomEvent("navbar:wishlist-updated", { detail: { count } }),
+  );
+  return count;
+}
+
+export function getWishlistItems() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(getWishlistKey()) ?? "[]");
+    return Array.isArray(parsed)
+      ? parsed
+        .filter((id) => id !== undefined && id !== null && id !== "")
+        .map(String)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 export function NavBar() {
   applyDocumentTheme(getInitialTheme());
   const activeLink = getHashLink();
@@ -335,7 +378,7 @@ export function setupNavBar() {
   const themeIcon = document.getElementById("navbar-theme-icon");
 
   const updateActiveLinks = () => {
-    const activeHash = window.location.hash || "#home";
+    const activeHash = normalizeRouteHash(window.location.hash);
     document.querySelectorAll("[data-navbar-link]").forEach((link) => {
       const active = link.getAttribute("href") === activeHash;
 
