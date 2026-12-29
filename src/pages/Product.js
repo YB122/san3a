@@ -1,5 +1,15 @@
 import { context, contextLoadPromise } from "../Context.js";
 import { ProductCard } from "../components/ProductCard.js";
+import {
+  addToCart,
+  addToWishlist,
+  getWishlistItems,
+  removeFromWishlist,
+} from "../components/NavBar.js";
+import {
+  showAddToCartToast,
+  showWishlistToast,
+} from "../components/Toast.js";
 
 export default function Product() {
   return `
@@ -33,16 +43,23 @@ export default function Product() {
       <section class="mx-auto max-w-[1440px] px-4 py-6 md:px-6 md:py-8 lg:px-12 lg:py-14">
         <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
           <div class="flex items-center justify-between lg:hidden">
-            <button id="mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="filter-sidebar" class="inline-flex items-center gap-2 rounded-full border border-[#D2C5AD] bg-[#FEFCF7] px-4 py-2.5 text-[14px] font-bold text-[#292A25] dark:border-[#3F4946] dark:bg-[#1B1C17] dark:text-[#E4E3DB]">
+            <button id="mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="filter-sidebar" class="inline-flex items-center gap-2 rounded-full border border-[#D2C5AD] bg-[#FEFCF7] px-4 py-2.5 text-[14px] font-bold text-[#292A25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50] dark:border-[#3F4946] dark:bg-[#1B1C17] dark:text-[#E4E3DB]">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
               Filters
             </button>
           </div>
 
-          <aside id="filter-sidebar" class="hidden flex-col gap-5 rounded-lg border border-[#D2C5AD]/70 bg-[#FEFCF7] p-5 lg:col-span-3 lg:flex lg:gap-7 lg:p-6 dark:border-[#3F4946]/70 dark:bg-[#1B1C17]">
+          <button id="filter-drawer-backdrop" type="button" aria-label="Close filters" hidden class="fixed inset-0 z-40 bg-black/50 lg:hidden"></button>
+
+          <aside id="filter-sidebar" aria-labelledby="filter-title" tabindex="-1" class="hidden flex-col gap-5 rounded-lg border border-[#D2C5AD]/70 bg-[#FEFCF7] p-5 lg:col-span-3 lg:flex lg:gap-7 lg:p-6 dark:border-[#3F4946]/70 dark:bg-[#1B1C17]">
             <div class="flex items-center justify-between border-b border-[#D2C5AD]/70 pb-3 dark:border-[#3F4946]/70">
-              <h2 class="text-[18px] font-bold text-[#292A25] dark:text-[#E4E3DB]">Filter Pieces</h2>
-              <button id="sidebar-reset-btn" type="button" class="text-[12px] font-bold text-[#155B50] dark:text-[#92D3C5]">Reset all</button>
+              <h2 id="filter-title" class="text-[18px] font-bold text-[#292A25] dark:text-[#E4E3DB]">Filter Pieces</h2>
+              <div class="flex items-center gap-3">
+                <button id="sidebar-reset-btn" type="button" class="text-[12px] font-bold text-[#155B50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50] dark:text-[#92D3C5]">Reset all</button>
+                <button id="mobile-filter-close" type="button" aria-label="Close filters" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#292A25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50] lg:hidden dark:text-[#E4E3DB]">
+                  <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </button>
+              </div>
             </div>
 
             <fieldset class="flex flex-col gap-2.5 lg:gap-3">
@@ -63,10 +80,23 @@ export default function Product() {
               <input id="price-range" type="range" min="0" max="2000" step="50" value="2000" class="w-full accent-[#155B50]">
             </div>
 
+            <div class="flex flex-col gap-2 border-t border-[#D2C5AD]/60 pt-4 dark:border-[#3F4946]/60">
+              <label for="rating-filter" class="text-[16px] font-bold">Minimum rating</label>
+              <select id="rating-filter" class="w-full rounded-full border border-[#D2C5AD] bg-[#FEFCF7] px-4 py-2.5 text-[14px] text-[#292A25] outline-none focus:border-[#155B50] focus:ring-1 focus:ring-[#155B50] dark:border-[#3F4946] dark:bg-[#1B1C17] dark:text-[#E4E3DB]">
+                <option value="0">All ratings</option>
+                <option value="4">4 stars &amp; up</option>
+                <option value="4.5">4.5 stars &amp; up</option>
+                <option value="4.8">4.8 stars &amp; up</option>
+              </select>
+            </div>
+
             <fieldset class="flex flex-col gap-2.5 border-t border-[#D2C5AD]/60 pt-4 lg:gap-3 dark:border-[#3F4946]/60">
               <legend class="mb-1 text-[16px] font-bold text-[#292A25] dark:text-[#E4E3DB]">Availability</legend>
               <label class="flex items-center gap-3 text-[14px]"><input id="availability-in-stock" type="checkbox" checked class="accent-[#155B50]">In Stock Only</label>
             </fieldset>
+            <button id="mobile-filter-apply" type="button" class="w-full rounded-full bg-[#155B50] px-5 py-3 text-[14px] font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50] lg:hidden dark:bg-[#92D3C5] dark:text-[#003730]">
+              Apply filters
+            </button>
           </aside>
 
           <div class="flex flex-col gap-5 lg:col-span-9">
@@ -121,16 +151,108 @@ export default function Product() {
 export async function setupProductPage() {
   const toggle = document.getElementById("mobile-filter-toggle");
   const sidebar = document.getElementById("filter-sidebar");
+  const backdrop = document.getElementById("filter-drawer-backdrop");
+  const closeButton = document.getElementById("mobile-filter-close");
+  const applyButton = document.getElementById("mobile-filter-apply");
   const grid = document.getElementById("catalog-grid");
+  let previousFocus = null;
+  let drawerOpen = false;
 
-  if (toggle && sidebar) {
+  const closeMobileDrawer = () => {
+    if (!drawerOpen || !sidebar || !toggle || !backdrop) return;
+    drawerOpen = false;
+    sidebar.classList.remove(
+      "fixed",
+      "inset-y-0",
+      "left-0",
+      "z-50",
+      "h-dvh",
+      "max-h-dvh",
+      "w-[min(88vw,22rem)]",
+      "overflow-y-auto",
+      "rounded-none",
+      "shadow-2xl",
+    );
+    sidebar.classList.add("hidden");
+    sidebar.removeAttribute("role");
+    sidebar.removeAttribute("aria-modal");
+    backdrop.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    window.removeEventListener("resize", closeOnDesktopResize);
+    sidebar.removeEventListener("keydown", trapDrawerFocus);
+    if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+      previousFocus.focus();
+    }
+    previousFocus = null;
+  };
+
+  const closeOnDesktopResize = () => {
+    if (window.matchMedia("(min-width: 1024px)").matches) {
+      closeMobileDrawer();
+    }
+  };
+
+  const trapDrawerFocus = (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeMobileDrawer();
+      return;
+    }
+    if (event.key !== "Tab" || !sidebar) return;
+
+    const focusable = [...sidebar.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    )].filter((element) => element.getClientRects().length > 0);
+    if (!focusable.length) {
+      event.preventDefault();
+      sidebar.focus();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
+  if (toggle && sidebar && backdrop) {
     toggle.addEventListener("click", () => {
-      const isHidden = sidebar.classList.contains("hidden");
-      sidebar.classList.toggle("hidden", !isHidden);
-      sidebar.classList.toggle("flex", isHidden);
-      toggle.setAttribute("aria-expanded", String(isHidden));
+      if (drawerOpen) return;
+      drawerOpen = true;
+      previousFocus = document.activeElement;
+      sidebar.classList.remove("hidden");
+      sidebar.classList.add(
+        "fixed",
+        "inset-y-0",
+        "left-0",
+        "z-50",
+        "h-dvh",
+        "max-h-dvh",
+        "w-[min(88vw,22rem)]",
+        "overflow-y-auto",
+        "rounded-none",
+        "shadow-2xl",
+      );
+      sidebar.setAttribute("role", "dialog");
+      sidebar.setAttribute("aria-modal", "true");
+      backdrop.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      sidebar.addEventListener("keydown", trapDrawerFocus);
+      window.addEventListener("resize", closeOnDesktopResize);
+      closeButton?.focus();
     });
   }
+
+  closeButton?.addEventListener("click", closeMobileDrawer);
+  applyButton?.addEventListener("click", closeMobileDrawer);
+  backdrop?.addEventListener("click", closeMobileDrawer);
 
   if (!grid) return;
 
@@ -142,10 +264,12 @@ export async function setupProductPage() {
       materials: [],
       maxPrice: 2000,
       inStockOnly: true,
+      minRating: 0,
       search: "",
       sort: "featured",
       page: 1,
     };
+    const favoriteIds = getWishlistItems();
     const PAGE_SIZE = 12;
 
     const categoryOptions = document.getElementById("category-filter-options");
@@ -153,6 +277,7 @@ export async function setupProductPage() {
     const priceRange = document.getElementById("price-range");
     const priceRangeValue = document.getElementById("price-range-value");
     const availability = document.getElementById("availability-in-stock");
+    const ratingFilter = document.getElementById("rating-filter");
     const searchInput = document.getElementById("catalog-search-input");
     const sortSelect = document.getElementById("sort-select");
     const activeFiltersBar = document.getElementById("active-filters-bar");
@@ -201,6 +326,7 @@ export async function setupProductPage() {
             !state.materials.some((material) => product.materials?.includes(material))) return false;
         if (Number(product.price) > state.maxPrice) return false;
         if (state.inStockOnly && Number(product.stock) <= 0) return false;
+        if (Number(product.rating) < state.minRating) return false;
         if (search &&
             !`${product.name} ${product.description ?? ""} ${makerName(product)}`
               .toLowerCase()
@@ -238,6 +364,9 @@ export async function setupProductPage() {
       if (state.inStockOnly) {
         chips.push({ type: "availability", label: "In stock" });
       }
+      if (state.minRating > 0) {
+        chips.push({ type: "rating", label: `${state.minRating} stars & up` });
+      }
 
       activeFiltersBar.innerHTML = chips.map((chip) => `
         <button type="button" data-chip-type="${chip.type}" ${chip.value ? `data-chip-value="${chip.value}"` : ""} class="inline-flex items-center gap-1 rounded-full border border-[#D2C5AD] bg-[#EFE1C7] px-3 py-1 text-[12px] font-bold text-[#292A25] dark:border-[#3F4946] dark:bg-[#292A25] dark:text-[#E4E3DB]">
@@ -253,7 +382,11 @@ export async function setupProductPage() {
       if (state.page > totalPages && totalPages > 0) state.page = totalPages;
       const start = (state.page - 1) * PAGE_SIZE;
       const pageProducts = filtered.slice(start, start + PAGE_SIZE);
-      grid.innerHTML = pageProducts.map((product) => ProductCard(product)).join("");
+      grid.innerHTML = pageProducts
+        .map((product) =>
+          ProductCard(product, "", favoriteIds.includes(String(product.id))),
+        )
+        .join("");
       grid.toggleAttribute("hidden", filtered.length === 0);
       emptyState?.toggleAttribute("hidden", filtered.length !== 0);
       paginationNav?.toggleAttribute("hidden", filtered.length === 0);
@@ -289,12 +422,14 @@ export async function setupProductPage() {
       state.materials = [];
       state.maxPrice = 2000;
       state.inStockOnly = true;
+      state.minRating = 0;
       state.search = "";
       state.sort = "featured";
       state.page = 1;
       if (priceRange) priceRange.value = "2000";
       if (priceRangeValue) priceRangeValue.textContent = "Up to EGP 2,000";
       if (availability) availability.checked = true;
+      if (ratingFilter) ratingFilter.value = "0";
       if (searchInput) searchInput.value = "";
       if (sortSelect) sortSelect.value = "featured";
       renderCategoryOptions();
@@ -334,6 +469,12 @@ export async function setupProductPage() {
       renderCatalog();
     });
 
+    ratingFilter?.addEventListener("change", () => {
+      state.minRating = Number(ratingFilter.value);
+      state.page = 1;
+      renderCatalog();
+    });
+
     searchInput?.addEventListener("input", () => {
       state.search = searchInput.value.trim();
       state.page = 1;
@@ -369,6 +510,49 @@ export async function setupProductPage() {
       renderCatalog();
     });
 
+    grid.addEventListener("click", (event) => {
+      const favoriteButton = event.target.closest("[data-favorite-toggle]");
+      if (favoriteButton) {
+        const productId = favoriteButton.dataset.productId;
+        const isFavorite = favoriteIds.includes(productId);
+        const product = context.products.find(
+          (item) => String(item.id) === productId,
+        );
+        if (!product) {
+          throw new Error(`Product not found: ${productId}`);
+        }
+
+        if (isFavorite) {
+          removeFromWishlist(productId);
+          favoriteIds.splice(favoriteIds.indexOf(productId), 1);
+        } else {
+          addToWishlist(productId);
+          favoriteIds.push(productId);
+        }
+        showWishlistToast({
+          title: isFavorite ? "Removed from Wishlist" : "Saved to Wishlist",
+          message: `${product.name} ${isFavorite ? "removed from" : "added to"} your wishlist.`,
+        });
+        renderCatalog();
+        return;
+      }
+
+      const addToCartButton = event.target.closest("[data-add-to-cart]");
+      if (!addToCartButton) return;
+
+      const product = context.products.find(
+        (item) => String(item.id) === addToCartButton.dataset.productId,
+      );
+      if (!product) {
+        throw new Error(`Product not found: ${addToCartButton.dataset.productId}`);
+      }
+
+      addToCart(product.id);
+      showAddToCartToast({
+        message: `${product.name} added to your cart.`,
+      });
+    });
+
     activeFiltersBar?.addEventListener("click", (event) => {
       const chip = event.target.closest("[data-chip-type]");
       if (!chip) return;
@@ -390,6 +574,10 @@ export async function setupProductPage() {
       if (type === "availability") {
         state.inStockOnly = false;
         if (availability) availability.checked = false;
+      }
+      if (type === "rating") {
+        state.minRating = 0;
+        if (ratingFilter) ratingFilter.value = "0";
       }
       state.page = 1;
       renderCatalog();
