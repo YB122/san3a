@@ -403,9 +403,6 @@
   .mb-8 {
     margin-bottom: calc(var(--spacing) * 8);
   }
-  .ml-auto {
-    margin-left: auto;
-  }
   .block {
     display: block;
   }
@@ -763,9 +760,6 @@
   .bg-\[\#155B50\]\/10 {
     background-color: color-mix(in oklab, #155B50 10%, transparent);
   }
-  .bg-\[\#292A25\]\/50 {
-    background-color: color-mix(in oklab, #292A25 50%, transparent);
-  }
   .bg-\[\#A85F3F\] {
     background-color: #A85F3F;
   }
@@ -907,9 +901,6 @@
   }
   .object-top {
     object-position: top;
-  }
-  .\!p-0 {
-    padding: 0px !important;
   }
   .p-3 {
     padding: calc(var(--spacing) * 3);
@@ -1239,10 +1230,6 @@
   }
   .shadow-sm {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .shadow-xl {
-    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .ring {
@@ -1877,38 +1864,6 @@
     .dark\:hover\:text-emerald-400:where(.dark, .dark *):hover {
       color: var(--color-emerald-400);
     }
-  }
-  .\[\&\>button\]\:h-8 > button {
-    height: calc(var(--spacing) * 8);
-  }
-  .\[\&\>button\]\:w-8 > button {
-    width: calc(var(--spacing) * 8);
-  }
-  .\[\&\>button\]\:border-\[\#D2C5AD\] > button {
-    border-color: #D2C5AD;
-  }
-  .\[\&\>button\]\:bg-\[\#F7F3E8\]\/95 > button {
-    background-color: color-mix(in oklab, #F7F3E8 95%, transparent);
-  }
-  .\[\&\>button\]\:p-0 > button {
-    padding: 0px;
-  }
-  .\[\&\>button\]\:text-\[\#292A25\] > button {
-    color: #292A25;
-  }
-  @media (hover: hover) {
-    .\[\&\>button\]\:hover\:text-\[\#904C2D\] > button:hover {
-      color: #904C2D;
-    }
-  }
-  .dark\:\[\&\>button\]\:border-\[\#3F4946\]:where(.dark, .dark *) > button {
-    border-color: #3F4946;
-  }
-  .dark\:\[\&\>button\]\:bg-\[\#13140F\]\/95:where(.dark, .dark *) > button {
-    background-color: color-mix(in oklab, #13140F 95%, transparent);
-  }
-  .dark\:\[\&\>button\]\:text-\[\#E4E3DB\]:where(.dark, .dark *) > button {
-    color: #E4E3DB;
   }
 }
 :root {
