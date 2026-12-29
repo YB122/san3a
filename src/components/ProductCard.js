@@ -7,9 +7,11 @@ export function ProductCard(product, onClick = "", isFavorite = false) {
   const favoriteAction = isFavorite ? "Remove" : "Add";
 
   return `
-    <article${cardAttributes} class="flex h-full w-full cursor-pointer flex-col gap-2.5 rounded-[10px] border border-[#D2C5AD]/70 bg-[#FEFCF7] p-3 shadow-sm transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50] dark:border-[#3F4946]/70 dark:bg-[#1F201B]">
+    <article${cardAttributes} class="flex h-full w-full cursor-pointer flex-col gap-2.5 rounded-[10px] border border-[#D2C5AD]/70 bg-[#FEFCF7] p-3 shadow-sm transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50] dark:border-[#3F4946]/70 dark:bg-[#1F201B]" data-product-id="${product.id}">
       <div class="relative aspect-square w-full overflow-hidden rounded-md bg-[#EFE1C7] dark:bg-[#292A25]">
-        <img src="${image}" alt="${product.name}" class="h-full w-full object-cover" />
+        <a href="#product/${encodeURIComponent(product.id)}" class="block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#155B50]" aria-label="View details for ${product.name}">
+          <img src="${image}" alt="${product.name}" class="h-full w-full object-cover" />
+        </a>
         <button type="button" data-favorite-toggle data-product-id="${product.id}" aria-label="${favoriteAction} ${product.name} ${isFavorite ? "from" : "to"} wishlist" aria-pressed="${isFavorite}" class="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D2C5AD] bg-[#F7F3E8]/95 text-[#292A25] transition-colors hover:text-[#904C2D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50] dark:border-[#3F4946] dark:bg-[#13140F]/95 dark:text-[#E4E3DB]">
           <span class="material-symbols-outlined text-[18px] ${isFavorite ? "text-[#A85F3F]" : ""}" style="font-variation-settings: 'FILL' ${isFavorite ? 1 : 0};" aria-hidden="true">favorite</span>
         </button>
@@ -23,7 +25,7 @@ export function ProductCard(product, onClick = "", isFavorite = false) {
             ${Number(product.rating).toFixed(1)}
           </span>
         </div>
-        <h2 class="text-[14px] font-bold leading-snug text-[#292A25] dark:text-[#E4E3DB]">${product.name}</h2>
+        <h2 class="text-[14px] font-bold leading-snug text-[#292A25] dark:text-[#E4E3DB]"><a href="#product/${encodeURIComponent(product.id)}" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50]">${product.name}</a></h2>
         <p class="pt-0.5 text-[12px] tabular-nums text-[#292A25] dark:text-[#E4E3DB]">${product.currency} ${Number(product.price).toFixed(2)}</p>
       </header>
 

@@ -103,7 +103,7 @@ export default function Product() {
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
               <div class="relative">
                 <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[18px] text-[#605E56] dark:text-[#BFC9C5]" aria-hidden="true">search</span>
-                <input id="catalog-search-input" type="search" placeholder="Search products or makers..." class="w-full rounded-full border border-[#D2C5AD] bg-[#FEFCF7] py-2.5 pl-11 pr-4 text-[14px] text-[#292A25] outline-none focus:border-[#155B50] focus:ring-1 focus:ring-[#155B50] dark:border-[#3F4946] dark:bg-[#1B1C17] dark:text-[#E4E3DB]">
+                <input id="catalog-search-input" type="search" aria-label="Search products or makers..." placeholder="Search products or makers..." class="w-full rounded-full border border-[#D2C5AD] bg-[#FEFCF7] py-2.5 pl-11 pr-4 text-[14px] text-[#292A25] outline-none focus:border-[#155B50] focus:ring-1 focus:ring-[#155B50] dark:border-[#3F4946] dark:bg-[#1B1C17] dark:text-[#E4E3DB]">
               </div>
               <div class="flex items-center gap-3">
                 <label for="sort-select" class="shrink-0 text-[12px] font-bold text-[#605E56] dark:text-[#BFC9C5]">Sort by</label>
@@ -131,12 +131,12 @@ export default function Product() {
             </div>
 
             <nav id="pagination-nav" aria-label="Pagination" class="flex w-full max-w-full items-center justify-between gap-1 border-t border-[#D2C5AD] pt-5 dark:border-[#3F4946]">
-              <button id="prev-page-btn" type="button" class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D2C5AD] bg-[#FEFCF7] px-2 py-2 text-[12px] font-bold dark:border-[#3F4946] dark:bg-[#1B1C17]">
+              <button id="prev-page-btn" type="button" aria-label="Previous page" class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D2C5AD] bg-[#FEFCF7] px-2 py-2 text-[12px] font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50] dark:border-[#3F4946] dark:bg-[#1B1C17]">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
                 <span class="hidden sm:inline">Previous</span>
               </button>
               <div id="page-numbers" class="flex min-w-0 items-center justify-center gap-1"></div>
-              <button id="next-page-btn" type="button" class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D2C5AD] bg-[#FEFCF7] px-2 py-2 text-[12px] font-bold dark:border-[#3F4946] dark:bg-[#1B1C17]">
+              <button id="next-page-btn" type="button" aria-label="Next page" class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D2C5AD] bg-[#FEFCF7] px-2 py-2 text-[12px] font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50] dark:border-[#3F4946] dark:bg-[#1B1C17]">
                 <span class="hidden sm:inline">Next</span>
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
               </button>
@@ -408,7 +408,7 @@ export async function setupProductPage() {
       if (pageNumbers) {
         pageNumbers.innerHTML = Array.from({ length: totalPages }, (_, index) => index + 1)
           .map((page) => `
-            <button type="button" data-page="${page}" aria-current="${page === state.page ? "page" : "false"}" class="${page === state.page ? "bg-[#155B50] text-white dark:bg-[#92D3C5] dark:text-[#003730]" : "border border-[#D2C5AD] bg-[#FEFCF7] text-[#292A25] dark:border-[#3F4946] dark:bg-[#1B1C17] dark:text-[#E4E3DB]"} h-9 min-w-9 rounded-full px-2 text-[12px] font-bold">
+            <button type="button" data-page="${page}" aria-current="${page === state.page ? "page" : "false"}" aria-label="Go to page ${page}" class="${page === state.page ? "bg-[#155B50] text-white dark:bg-[#92D3C5] dark:text-[#003730]" : "border border-[#D2C5AD] bg-[#FEFCF7] text-[#292A25] dark:border-[#3F4946] dark:bg-[#1B1C17] dark:text-[#E4E3DB]"} h-9 min-w-9 rounded-full px-2 text-[12px] font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#155B50]">
               ${page}
             </button>
           `).join("");
@@ -538,19 +538,37 @@ export async function setupProductPage() {
       }
 
       const addToCartButton = event.target.closest("[data-add-to-cart]");
-      if (!addToCartButton) return;
+      if (addToCartButton) {
+        const product = context.products.find(
+          (item) => String(item.id) === addToCartButton.dataset.productId,
+        );
+        if (!product) {
+          throw new Error(`Product not found: ${addToCartButton.dataset.productId}`);
+        }
 
-      const product = context.products.find(
-        (item) => String(item.id) === addToCartButton.dataset.productId,
-      );
-      if (!product) {
-        throw new Error(`Product not found: ${addToCartButton.dataset.productId}`);
+        addToCart(product.id);
+        showAddToCartToast({
+          message: `${product.name} added to your cart.`,
+        });
+        return;
       }
 
-      addToCart(product.id);
-      showAddToCartToast({
-        message: `${product.name} added to your cart.`,
-      });
+      const card = event.target.closest("article");
+      if (card && card.dataset.productId) {
+        window.location.hash = `#product/${encodeURIComponent(card.dataset.productId)}`;
+      }
+    });
+
+    grid.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("button")) return;
+      const card = target.closest("article");
+      if (card && card.dataset.productId) {
+        event.preventDefault();
+        window.location.hash = `#product/${encodeURIComponent(card.dataset.productId)}`;
+      }
     });
 
     activeFiltersBar?.addEventListener("click", (event) => {
