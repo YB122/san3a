@@ -1,6 +1,6 @@
 const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Shop", href: "#shop" },
+  { label: "Shop", href: "#product" },
   { label: "Our Story", href: "#story" },
   { label: "Contact", href: "#contact" },
 ];
@@ -29,8 +29,16 @@ function hasStoredUserId() {
 }
 
 function getHashLink() {
-  const hash = window.location.hash || "#home";
+  const hash = normalizeRouteHash(window.location.hash);
   return navLinks.find((link) => link.href === hash)?.label ?? "Home";
+}
+
+function normalizeRouteHash(hash) {
+  const route = (hash || "").toLowerCase();
+  if (route === "#shop" || route === "#/product" || route === "#product") {
+    return "#product";
+  }
+  return route || "#home";
 }
 
 function getUserId() {
@@ -230,6 +238,41 @@ export function addToWishlist(item) {
   return updateStoredCollection(getWishlistKey(), productId, true);
 }
 
+export function removeFromWishlist(item) {
+  const productId = typeof item === "object" && item !== null ? item.id : item;
+  if (productId === undefined || productId === null || productId === "") return 0;
+
+  const key = getWishlistKey();
+  let wishlist = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) ?? "[]");
+    if (Array.isArray(parsed)) wishlist = parsed;
+  } catch {
+    wishlist = [];
+  }
+
+  wishlist = wishlist.filter((id) => String(id) !== String(productId));
+  localStorage.setItem(key, JSON.stringify(wishlist));
+  const count = wishlist.length;
+  document.dispatchEvent(
+    new CustomEvent("navbar:wishlist-updated", { detail: { count } }),
+  );
+  return count;
+}
+
+export function getWishlistItems() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(getWishlistKey()) ?? "[]");
+    return Array.isArray(parsed)
+      ? parsed
+        .filter((id) => id !== undefined && id !== null && id !== "")
+        .map(String)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 export function NavBar() {
   applyDocumentTheme(getInitialTheme());
   const activeLink = getHashLink();
@@ -278,14 +321,14 @@ export function NavBar() {
           <button id="navbar-theme-btn" type="button" class="${iconButtonClasses}" aria-label="Switch to dark mode" aria-pressed="false">
             <span id="navbar-theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
           </button>
-          <button type="button" data-navbar-action="cart" class="${iconButtonClasses}" aria-label="Open shopping cart">
+          <a href="#cart" class="${iconButtonClasses}" aria-label="Go to shopping cart">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
             <span id="navbar-cart-count" data-navbar-count class="absolute -right-1 -top-1 ${cartCount > 0 ? "flex" : "hidden"} h-5 min-w-5 items-center justify-center rounded-full bg-[#A85F3F] px-1 font-[Spline_Sans_Mono] text-[12px] text-white tabular-nums">${cartCount}</span>
-          </button>
-          <button type="button" data-navbar-action="wishlist" class="${iconButtonClasses}" aria-label="Open wishlist">
+          </a>
+          <a href="#wishlist" class="${iconButtonClasses}" aria-label="Go to wishlist">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
             <span id="navbar-wishlist-count" data-navbar-count class="absolute -right-1 -top-1 ${wishlistCount > 0 ? "flex" : "hidden"} h-5 min-w-5 items-center justify-center rounded-full bg-[#A85F3F] px-1 font-[Spline_Sans_Mono] text-[12px] text-white tabular-nums">${wishlistCount}</span>
-          </button>
+          </a>
           <div class="relative">
             <button id="navbar-profile-btn" type="button" class="${iconButtonClasses}" aria-controls="navbar-profile-menu" aria-expanded="false" aria-label="Open profile menu">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
@@ -304,25 +347,6 @@ export function NavBar() {
       </nav>
     </header>
 
-    <div id="navbar-cart-overlay" class="fixed inset-0 z-50 hidden bg-[#292A25]/50">
-      <aside class="ml-auto h-full w-full max-w-md bg-[#FEFCF7] p-6 text-[#292A25] shadow-xl dark:bg-[#1B1C17] dark:text-[#F7F3E8]" role="dialog" aria-modal="true" aria-labelledby="navbar-cart-title">
-        <div class="flex items-center justify-between">
-          <h2 id="navbar-cart-title" class="font-[Gelasio] text-2xl">Shopping Cart</h2>
-          <button type="button" data-navbar-close="cart" class="material-symbols-outlined" aria-label="Close shopping cart">close</button>
-        </div>
-        <p class="mt-6 text-sm">Your cart is empty.</p>
-      </aside>
-    </div>
-
-    <div id="navbar-wishlist-overlay" class="fixed inset-0 z-50 hidden bg-[#292A25]/50">
-      <aside class="ml-auto h-full w-full max-w-md bg-[#FEFCF7] p-6 text-[#292A25] shadow-xl dark:bg-[#1B1C17] dark:text-[#F7F3E8]" role="dialog" aria-modal="true" aria-labelledby="navbar-wishlist-title">
-        <div class="flex items-center justify-between">
-          <h2 id="navbar-wishlist-title" class="font-[Gelasio] text-2xl">Wishlist</h2>
-          <button type="button" data-navbar-close="wishlist" class="material-symbols-outlined" aria-label="Close wishlist">close</button>
-        </div>
-        <p class="mt-6 text-sm">Your wishlist is empty.</p>
-      </aside>
-    </div>
   `;
 }
 
@@ -335,7 +359,7 @@ export function setupNavBar() {
   const themeIcon = document.getElementById("navbar-theme-icon");
 
   const updateActiveLinks = () => {
-    const activeHash = window.location.hash || "#home";
+    const activeHash = normalizeRouteHash(window.location.hash);
     document.querySelectorAll("[data-navbar-link]").forEach((link) => {
       const active = link.getAttribute("href") === activeHash;
 
@@ -420,33 +444,4 @@ export function setupNavBar() {
     }
   });
 
-  const openOverlay = (name) => {
-    document
-      .getElementById(`navbar-${name}-overlay`)
-      ?.classList.remove("hidden");
-  };
-
-  document.querySelectorAll("[data-navbar-action]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const action = button.dataset.navbarAction;
-      if (action === "cart" || action === "wishlist") openOverlay(action);
-    });
-  });
-
-  document.querySelectorAll("[data-navbar-close]").forEach((button) => {
-    button.addEventListener("click", () => {
-      document
-        .getElementById(`navbar-${button.dataset.navbarClose}-overlay`)
-        ?.classList.add("hidden");
-    });
-  });
-
-  ["cart", "wishlist"].forEach((name) => {
-    document
-      .getElementById(`navbar-${name}-overlay`)
-      ?.addEventListener("click", (event) => {
-        if (event.target === event.currentTarget)
-          event.currentTarget.classList.add("hidden");
-      });
-  });
 }
