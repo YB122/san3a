@@ -5,8 +5,10 @@ import {
   decreaseCartItem,
   removeFromCart,
   addToWishlist,
+  getUserId,
 } from "./components/NavBar.js";
 import Product, { setupProductPage } from "./pages/Product.js";
+import Order, { setupOrderPage } from "./pages/Order.js";
 import ProductDetails from "./components/ProductDetails.js";
 import { context, contextLoadPromise } from "./Context.js";
 
@@ -125,6 +127,20 @@ function renderRoute() {
   if (route === "product") {
     pageContent.innerHTML = Product();
     setupProductPage();
+    return;
+  }
+
+  if (route === "orders") {
+    if (!getUserId()) {
+      pageContent.innerHTML = "";
+      if (window.location.hash.toLowerCase() !== "#login") {
+        window.location.hash = "#login";
+      }
+      return;
+    }
+
+    pageContent.innerHTML = Order(getUserId());
+    setupOrderPage(pageContent);
     return;
   }
 

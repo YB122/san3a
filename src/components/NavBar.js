@@ -41,25 +41,26 @@ function normalizeRouteHash(hash) {
   return route || "#home";
 }
 
-function getUserId() {
+export function getUserId() {
   const storedUser = localStorage.getItem("user");
   if (!storedUser) return "";
 
+  let parsedUser;
   try {
-    const parsed = JSON.parse(storedUser);
-    if (typeof parsed === "string" || typeof parsed === "number") {
-      return String(parsed).trim();
-    }
-    if (parsed && typeof parsed === "object") {
-      return String(
-        parsed.id ?? parsed.userId ?? "",
-      ).trim();
-    }
+    parsedUser = JSON.parse(storedUser);
   } catch {
-    return storedUser.trim();
+    return "";
   }
 
-  return "";
+  if (
+    typeof parsedUser !== "object" ||
+    parsedUser === null ||
+    Array.isArray(parsedUser)
+  ) return "";
+
+  const userId = parsedUser.id;
+  if (typeof userId !== "string" && typeof userId !== "number") return "";
+  return String(userId).trim();
 }
 
 function getCollectionKey(collection) {
