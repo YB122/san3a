@@ -23,17 +23,19 @@ export default function ProductDetails(product) {
                         lg:grid-cols-2 gap-10 lg:gap-14">
 
                 <!-- Product Images -->
-                <div class="flex flex-col gap-4">
+                <div class="flex flex-col gap-4"
+                     data-product-gallery>
 
                     <!-- Main Image -->
                     <div class="overflow-hidden rounded-2xl
                                 aspect-[4/3] bg-stone-200 dark:bg-stone-800">
 
                         <img
-                            id="main-product-image"
+                            data-main-product-image
                             src="${images[0] || ""}"
                             alt="${product.name}"
-                            class="w-full h-full object-cover"
+                            class="w-full h-full object-cover
+                                   transition-opacity duration-300"
                         >
 
                     </div>
@@ -45,6 +47,36 @@ export default function ProductDetails(product) {
                             <button
                                 type="button"
                                 data-product-image
+                                onmouseenter="
+                                    const gallery = this.closest('[data-product-gallery]');
+
+                                    const mainImage = gallery.querySelector('[data-main-product-image]');
+
+                                    mainImage.src = this.querySelector('img').src;
+
+                                    gallery.querySelectorAll('[data-product-image]').forEach(thumbnail => {
+                                        thumbnail.classList.remove('border-emerald-800', 'dark:border-emerald-400');
+                                        thumbnail.classList.add('border-transparent');
+                                    });
+
+                                    this.classList.remove('border-transparent');
+                                    this.classList.add('border-emerald-800', 'dark:border-emerald-400');
+                                "
+                                onfocus="
+                                    const gallery = this.closest('[data-product-gallery]');
+
+                                    const mainImage = gallery.querySelector('[data-main-product-image]');
+
+                                    mainImage.src = this.querySelector('img').src;
+
+                                    gallery.querySelectorAll('[data-product-image]').forEach(thumbnail => {
+                                        thumbnail.classList.remove('border-emerald-800', 'dark:border-emerald-400');
+                                        thumbnail.classList.add('border-transparent');
+                                    });
+
+                                    this.classList.remove('border-transparent');
+                                    this.classList.add('border-emerald-800', 'dark:border-emerald-400');
+                                "
                                 class="overflow-hidden rounded-xl
                                        aspect-[4/3] border-2
                                        transition-all duration-300
