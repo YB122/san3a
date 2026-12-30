@@ -1,3 +1,4 @@
+import { NavBar, setupNavBar } from "../components/NavBar.js";
 var sample_cart = [
   {
     id: "cer-03",
@@ -50,23 +51,13 @@ export function checkout(cartItems = sample_cart) {
 
   return `
     <div dir="ltr" class="min-h-screen bg-[#FAF6EE] text-stone-900 dark:bg-stone-950 dark:text-stone-100">
-      <header class="bg-[#155B50] text-white">
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <a href="#cart" class="inline-flex items-center gap-2 text-sm hover:opacity-80">
-            <i class="fa-solid fa-arrow-left"></i>
-            <span>Back to Basket</span>
-          </a>
-          <a href="#home" class="rounded-full bg-white px-4 py-1 hover:opacity-90">
-            <img src="./public/images/logo/logo.png" alt="San'a" class="h-6 w-auto object-contain" />
-          </a>
-          <div class="inline-flex items-center gap-2 text-xs sm:text-sm">
-            <i class="fa-solid fa-lock"></i>
-            <span class="hidden sm:inline">Secure Checkout</span>
-          </div>
-        </div>
-      </header>
+      ${NavBar()}
 
       <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <a href="#cart" class="mb-4 inline-flex items-center gap-2 text-sm text-[#155B50] hover:underline dark:text-[#92D3C5]">
+  <i class="fa-solid fa-arrow-left"></i>
+  <span>Back to Basket</span>
+</a>
         <h1 class="font-serif text-3xl sm:text-4xl font-bold">Checkout</h1>
         <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">Complete your details to ship directly from our artisans' studios.</p>
 
@@ -265,6 +256,7 @@ export function checkout(cartItems = sample_cart) {
 }
 
 export function initCheckout(container = document, cartItems = sample_cart) {
+  setupNavBar();
   var subtotal = cartItems.reduce(function (sum, item) {
     return sum + item.price * (item.qty || 1);
   }, 0);
@@ -405,21 +397,30 @@ export function initCheckout(container = document, cartItems = sample_cart) {
     var selectedDelivery = container.querySelector('input[name="delivery"]:checked');
     var shippingCost = Number(selectedDelivery.dataset.cost);
 
+var currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    var orders = JSON.parse(localStorage.getItem("#orders") || "[]");
+
     var order = {
       orderId: orderId,
       createdAt: new Date().toISOString(),
       status: "confirmed",
+      currency: "EGP",
       customer: {
+        id: currentUser && currentUser.id ? currentUser.id : orders.length + 1,
         fullName: fullName,
         email: val("email"),
         phone: val("phone"),
       },
-      shippingAddress: {
-        street: val("street"),
-        city: val("city"),
-        postalCode: val("postalCode"),
-        country: val("country"),
-      },
+      items: cartItems.map(function (item) {
+        return {
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          qty: item.qty || 1,
+          currency: item.currency || "EGP",
+          mainImage: item.mainImage,
+        };
+      }),
       delivery: {
         method: selectedDelivery.value,
         cost: shippingCost,
@@ -434,25 +435,19 @@ export function initCheckout(container = document, cartItems = sample_cart) {
           : {
               method: paymentMethod,
             },
-      items: cartItems.map(function (item) {
-        return {
-          id: item.id,
-          name: item.name,
-          price: item.price,
-          qty: item.qty || 1,
-          currency: item.currency || "EGP",
-          mainImage: item.mainImage,
-        };
-      }),
+      shippingAddress: {
+        street: val("street"),
+        city: val("city"),
+        postalCode: val("postalCode"),
+        country: val("country"),
+      },
       subtotal: subtotal,
       shippingCost: shippingCost,
       total: subtotal + shippingCost,
-      currency: "EGP",
     };
 
-    var orders = JSON.parse(localStorage.getItem("san3a_orders")) || [];
     orders.push(order);
-    localStorage.setItem("san3a_orders", JSON.stringify(orders));
+    localStorage.setItem("#orders", JSON.stringify(orders));
 
     msgBox.textContent = "Order " + orderId + " placed successfully! Thank you for supporting handmade crafts.";
     msgBox.classList.remove("hidden");
