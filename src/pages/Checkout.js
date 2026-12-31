@@ -448,7 +448,7 @@ export function initCheckout(container = document, cartItems = sample_cart) {
 
     orders.push(order);
     localStorage.setItem(ordersKey, JSON.stringify(orders));
-
+     localStorage.removeItem("cart:" + userId);
     msgBox.textContent = "Order " + orderId + " placed successfully! Thank you for supporting handmade crafts.";
     msgBox.classList.remove("hidden");
   });

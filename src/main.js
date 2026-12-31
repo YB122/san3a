@@ -237,8 +237,6 @@ if (route === "home") {
     });
     return;
   }
-  localStorage.setItem(ordersKey, JSON.stringify(orders));
-  localStorage.removeItem("cart:" + userId);
   if (route === "not-found") {
     return;
   }
