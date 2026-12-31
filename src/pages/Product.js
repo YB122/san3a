@@ -260,7 +260,7 @@ export async function setupProductPage() {
     await contextLoadPromise;
 
     const state = {
-      category: "all",
+category:new URLSearchParams(window.location.hash.split("?")[1] || "").get("category") || "all",
       materials: [],
       maxPrice: 2000,
       inStockOnly: true,
