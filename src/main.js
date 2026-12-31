@@ -210,10 +210,35 @@ if (route === "home") {
   }
 
   if (route === "checkout") {
-    pageContent.innerHTML = checkout();
-    initCheckout(pageContent);
+    const userId = getUserId();
+    if (!userId) {
+      pageContent.innerHTML = "";
+      if (window.location.hash.toLowerCase() !== "#login") {
+        window.location.hash = "#login";
+      }
+      return;
+    }
+
+    pageContent.innerHTML = "";
+    contextLoadPromise.then(() => {
+      if (getRoute() !== "checkout") return;
+      const rawCart = JSON.parse(localStorage.getItem(`cart:${userId}`) || "[]");
+      const cartItems = rawCart
+        .map((entry) => {
+          const id = typeof entry === "object" && entry !== null ? entry.id : entry;
+          const qty = typeof entry === "object" && entry !== null ? Number(entry.quantity) || 1 : 1;
+          const product = context.products.find((p) => String(p.id) === String(id));
+          return product ? { ...product, qty } : null;
+        })
+        .filter(Boolean);
+
+      pageContent.innerHTML = checkout(cartItems);
+      initCheckout(pageContent, cartItems);
+    });
     return;
   }
+  localStorage.setItem(ordersKey, JSON.stringify(orders));
+  localStorage.removeItem("cart:" + userId);
   if (route === "not-found") {
     return;
   }

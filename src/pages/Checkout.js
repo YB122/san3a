@@ -51,23 +51,13 @@ export function checkout(cartItems = sample_cart) {
 
   return `
     <div dir="ltr" class="min-h-screen bg-[#FAF6EE] text-stone-900 dark:bg-stone-950 dark:text-stone-100">
-      <header class="bg-[#155B50] text-white">
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <a href="#cart" class="inline-flex items-center gap-2 text-sm hover:opacity-80">
-            <i class="fa-solid fa-arrow-left"></i>
-            <span>Back to Basket</span>
-          </a>
-          <a href="#home" class="rounded-full bg-white px-4 py-1 hover:opacity-90">
-            <img src="./public/images/logo/logo.png" alt="San'a" class="h-6 w-auto object-contain" />
-          </a>
-          <div class="inline-flex items-center gap-2 text-xs sm:text-sm">
-            <i class="fa-solid fa-lock"></i>
-            <span class="hidden sm:inline">Secure Checkout</span>
-          </div>
-        </div>
-      </header>
+      
 
       <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <a href="#cart" class="mb-4 inline-flex items-center gap-2 text-sm text-[#155B50] hover:underline dark:text-[#92D3C5]">
+  <i class="fa-solid fa-arrow-left"></i>
+  <span>Back to Basket</span>
+</a>
         <h1 class="font-serif text-3xl sm:text-4xl font-bold">Checkout</h1>
         <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">Complete your details to ship directly from our artisans' studios.</p>
 
