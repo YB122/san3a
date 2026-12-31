@@ -11,7 +11,12 @@ import Product, { setupProductPage } from "./pages/Product.js";
 import Order, { setupOrderPage } from "./pages/Order.js";
 import ProductDetails from "./components/ProductDetails.js";
 import { context, contextLoadPromise } from "./Context.js";
-
+import { loadHome } from "./pages/Home.js";
+import { login } from "./pages/Login.js";
+import { signUp } from "./pages/Sign-up.js";
+import Card from "./pages/Card.js";
+import Wishlist from "./pages/WishList.js";
+import { checkout, initCheckout } from "./pages/Checkout.js";
 // don't delete this functions
 
 function wishlistProduct(productId) {
@@ -58,8 +63,28 @@ setupNavBar();
 function getRoute() {
   const hash = (window.location.hash || "").toLowerCase();
   if (hash) {
-    if (hash === "#product" || hash === "#/product" || hash === "#shop") {
+    if (
+      hash === "#product" ||
+      hash.startsWith("#product?") ||
+      hash === "#/product" ||
+      hash === "#shop"
+    ) {
       return "product";
+    }
+    if (
+      [
+        "#home",
+        "#story",
+        "#contact",
+        "#login",
+        "#signup",
+        "#orders",
+        "#cart",
+        "#wishlist",
+        "#checkout",
+      ].includes(hash)
+    ) {
+      return hash.slice(1);
     }
     if (/^#\/?product\/.+/.test(hash)) {
       return "product-detail";
@@ -159,11 +184,43 @@ function renderRoute() {
       });
     return;
   }
-
-  if (route === "not-found") {
+if (route === "home") {
+    loadHome(pageContent);
     return;
   }
 
+  if (route === "login") {
+    pageContent.innerHTML = login();
+    return;
+  }
+
+  if (route === "signup") {
+    pageContent.innerHTML = signUp();
+    return;
+  }
+
+  if (route === "cart") {
+    pageContent.innerHTML = Card([]);
+    return;
+  }
+
+  if (route === "wishlist") {
+    pageContent.innerHTML = Wishlist([]);
+    return;
+  }
+
+  if (route === "checkout") {
+    pageContent.innerHTML = checkout();
+    initCheckout(pageContent);
+    return;
+  }
+  if (route === "not-found") {
+    return;
+  }
+if (route === "home") {
+    loadHome(pageContent);
+    return;
+  }
   pageContent.innerHTML = "";
 }
 

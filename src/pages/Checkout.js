@@ -1,3 +1,4 @@
+import { getUserId } from "../components/NavBar.js";
 var sample_cart = [
   {
     id: "cer-03",
@@ -405,21 +406,31 @@ export function initCheckout(container = document, cartItems = sample_cart) {
     var selectedDelivery = container.querySelector('input[name="delivery"]:checked');
     var shippingCost = Number(selectedDelivery.dataset.cost);
 
+    var userId = getUserId() || "guest";
+    var ordersKey = "order:" + userId;
+    var orders = JSON.parse(localStorage.getItem(ordersKey) || "[]");
+
     var order = {
       orderId: orderId,
       createdAt: new Date().toISOString(),
       status: "confirmed",
+      currency: "EGP",
       customer: {
+        id: userId,
         fullName: fullName,
         email: val("email"),
         phone: val("phone"),
       },
-      shippingAddress: {
-        street: val("street"),
-        city: val("city"),
-        postalCode: val("postalCode"),
-        country: val("country"),
-      },
+      items: cartItems.map(function (item) {
+        return {
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          qty: item.qty || 1,
+          currency: item.currency || "EGP",
+          mainImage: item.mainImage,
+        };
+      }),
       delivery: {
         method: selectedDelivery.value,
         cost: shippingCost,
@@ -434,25 +445,19 @@ export function initCheckout(container = document, cartItems = sample_cart) {
           : {
               method: paymentMethod,
             },
-      items: cartItems.map(function (item) {
-        return {
-          id: item.id,
-          name: item.name,
-          price: item.price,
-          qty: item.qty || 1,
-          currency: item.currency || "EGP",
-          mainImage: item.mainImage,
-        };
-      }),
+      shippingAddress: {
+        street: val("street"),
+        city: val("city"),
+        postalCode: val("postalCode"),
+        country: val("country"),
+      },
       subtotal: subtotal,
       shippingCost: shippingCost,
       total: subtotal + shippingCost,
-      currency: "EGP",
     };
 
-    var orders = JSON.parse(localStorage.getItem("san3a_orders")) || [];
     orders.push(order);
-    localStorage.setItem("san3a_orders", JSON.stringify(orders));
+    localStorage.setItem(ordersKey, JSON.stringify(orders));
 
     msgBox.textContent = "Order " + orderId + " placed successfully! Thank you for supporting handmade crafts.";
     msgBox.classList.remove("hidden");

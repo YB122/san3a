@@ -1,4 +1,3 @@
-import { NavBar, setupNavBar } from "../components/NavBar.js";
 import { createHeroSlider, initHeroSlider } from "../components/Hero-slider.js";
 import CollectionCard from "../components/CollectionCard.js";
 import { ProductCard } from "../components/ProductCard.js";
@@ -38,7 +37,6 @@ export function Home(data) {
 
   return /*html*/ `
     <div class="min-h-screen bg-[#FAF6EE] text-stone-900 dark:bg-stone-950 dark:text-stone-100">
-      ${NavBar()}
 
       <main>
         ${toHtml(createHeroSlider())}
@@ -60,7 +58,11 @@ export function Home(data) {
           <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             ${categories
               .map(function (category) {
-                return CollectionCard(category);
+                return /*html*/ `
+                  <div data-collection="${category.id}" class="cursor-pointer">
+                    ${CollectionCard(category)}
+                  </div>
+                `;
               })
               .join("")}
           </div>
@@ -133,6 +135,14 @@ export function Home(data) {
 function initHomeFilters(container, products) {
   var buttons = container.querySelectorAll("[data-filter]");
   var grid = container.querySelector("[data-featured-grid]");
+  var collectionCards = container.querySelectorAll("[data-collection]");
+
+  collectionCards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      var catId = card.getAttribute("data-collection");
+      window.location.hash = "#product?category=" + encodeURIComponent(catId);
+    });
+  });
   if (!buttons.length || !grid) return;
 
   buttons.forEach(function (btn) {
@@ -156,7 +166,6 @@ export async function loadHome(container) {
   var res = await fetch("./public/data/products.json");
   var data = await res.json();
   container.innerHTML = Home(data);
-  setupNavBar();
   initHeroSlider(container);
   initHomeFilters(container, data.products || []);
   initScrollToTop(container);
