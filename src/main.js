@@ -17,6 +17,7 @@ import { signUp } from "./pages/Sign-up.js";
 import Card from "./pages/Card.js";
 import Wishlist from "./pages/WishList.js";
 import { checkout, initCheckout } from "./pages/Checkout.js";
+import { ourStory , initOurStory} from "./pages/OurStory.js";
 // don't delete this functions
 
 function wishlistProduct(productId) {
@@ -193,7 +194,11 @@ if (route === "home") {
     pageContent.innerHTML = login();
     return;
   }
-
+if (route === "story") {
+    pageContent.innerHTML = ourStory();
+    initOurStory(pageContent);
+    return;
+  }
   if (route === "signup") {
     pageContent.innerHTML = signUp();
     return;
